@@ -790,9 +790,308 @@
     html[dir="ltr"] .insight-item.warn { border-left-color: var(--amber); }
     html[dir="ltr"] .onboard-box { text-align: left; }
 
+  
+    /* === IRON 2027 PRO — ULTRA MOTION & GLASSMORPHISM CSS === */
+    body {
+      background: #060911;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -40%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 80% 30%, rgba(139, 92, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 40%);
+      animation: auroraFloat 18s ease-in-out infinite alternate;
+      filter: blur(20px);
+    }
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(3%, -2%) rotate(6deg) scale(1.06); }
+      100% { transform: translate(-2%, 3%) rotate(-4deg) scale(1.02); }
+    }
+    .topbar {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .brand h1 {
+      background: linear-gradient(90deg, #22D3EE, #34D399, #A78BFA);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradShift 6s linear infinite;
+    }
+    @keyframes gradShift {
+      to { background-position: 200% center; }
+    }
+    .streak-pill {
+      animation: streakGlow 3s ease-in-out infinite;
+    }
+    @keyframes streakGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(16,185,129,0); }
+      50% { box-shadow: 0 0 14px rgba(16,185,129,0.4); }
+    }
+    .card {
+      background: rgba(22, 32, 51, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .view.active .card {
+      animation: cardSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .view.active .card:nth-child(2) { animation-delay: 0.04s; }
+    .view.active .card:nth-child(3) { animation-delay: 0.08s; }
+    .view.active .card:nth-child(4) { animation-delay: 0.12s; }
+    .view.active .card:nth-child(5) { animation-delay: 0.16s; }
+    @keyframes cardSlideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .btn, .day-pill, .mini-btn, .food-chip, .mode-btn, .tool-chip, .nav-btn, .set-check, .cal-day {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active, .day-pill:active, .mini-btn:active, .food-chip:active, .mode-btn:active, .tool-chip:active, .nav-btn:active, .set-check:active, .cal-day:active {
+      transform: scale(0.94);
+    }
+    .day-pill.active, .lang-pill.active {
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.42);
+    }
+    .set-check.done {
+      animation: popCheck 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.48);
+    }
+    @keyframes popCheck {
+      0% { transform: scale(0.7); }
+      60% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+    .prog-fill {
+      position: relative;
+      overflow: hidden;
+    }
+    .prog-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+      transform: translateX(-100%);
+      animation: shimmer 2.6s infinite;
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+    .kpi {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .bottom-nav {
+      background: rgba(9, 14, 26, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
+    }
+    .nav-btn.active {
+      box-shadow: inset 0 2px 0 var(--cyan), 0 0 14px rgba(34,211,238,0.18);
+    }
+    .confetti-p {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 200;
+      animation: confettiFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes confettiFly {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.4); }
+    }
+
+  
+    /* === EPIC SPORT BACKGROUND FX LAYER === */
+    #bg-fx {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(34,211,238,0.13) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(139,92,246,0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #050811 0%, #070C18 55%, #050811 100%);
+    }
+    .fx-spotlight {
+      position: absolute;
+      top: -20%;
+      left: -30%;
+      width: 60%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent, rgba(34,211,238,0.06), transparent);
+      transform: rotate(24deg);
+      animation: spotSweep 12s ease-in-out infinite alternate;
+    }
+    @keyframes spotSweep {
+      0% { left: -30%; opacity: 0.4; }
+      100% { left: 75%; opacity: 0.9; }
+    }
+    .fx-grid {
+      position: absolute;
+      bottom: -20%;
+      left: -50%;
+      width: 200%;
+      height: 55%;
+      background-image:
+        linear-gradient(rgba(34,211,238,0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,211,238,0.09) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transform: perspective(420px) rotateX(68deg);
+      transform-origin: center top;
+      animation: gridMove 8s linear infinite;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 95%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 95%);
+    }
+    @keyframes gridMove {
+      from { background-position: 0 0; }
+      to { background-position: 0 46px; }
+    }
+    .fx-barbell {
+      position: absolute;
+      top: 14%;
+      left: 50%;
+      width: 340px;
+      max-width: 92vw;
+      transform: translateX(-50%);
+      opacity: 0.085;
+      animation: floatHeavy 9s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(34,211,238,0.4));
+    }
+    .fx-dumbbell {
+      position: absolute;
+      bottom: 24%;
+      right: -12px;
+      width: 170px;
+      opacity: 0.075;
+      transform: rotate(-28deg);
+      animation: floatTilt 11s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 14px rgba(139,92,246,0.45));
+    }
+    .fx-hex {
+      position: absolute;
+      top: 42%;
+      left: -26px;
+      width: 150px;
+      opacity: 0.07;
+      animation: slowSpin 38s linear infinite;
+    }
+    @keyframes floatHeavy {
+      0%, 100% { transform: translateX(-50%) translateY(0px) scale(1); }
+      50% { transform: translateX(-50%) translateY(-16px) scale(1.03); }
+    }
+    @keyframes floatTilt {
+      0% { transform: rotate(-28deg) translateY(0px); }
+      100% { transform: rotate(-16deg) translateY(-20px); }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .fx-pulse {
+      position: absolute;
+      top: 56%;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      opacity: 0.16;
+    }
+    .fx-pulse path {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: pulseDraw 4.5s linear infinite;
+    }
+    @keyframes pulseDraw {
+      0% { stroke-dashoffset: 900; opacity: 0.1; }
+      45% { opacity: 0.9; }
+      100% { stroke-dashoffset: -900; opacity: 0.1; }
+    }
+    .fx-embers {
+      position: absolute;
+      inset: 0;
+    }
+    .fx-embers span {
+      position: absolute;
+      bottom: -10px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #22D3EE;
+      box-shadow: 0 0 8px #22D3EE;
+      opacity: 0;
+      animation: emberRise 9s ease-in infinite;
+    }
+    .fx-embers span:nth-child(2n) { background: #10B981; box-shadow: 0 0 8px #10B981; }
+    .fx-embers span:nth-child(3n) { background: #8B5CF6; box-shadow: 0 0 8px #8B5CF6; }
+    .fx-embers span:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 8s; }
+    .fx-embers span:nth-child(2) { left: 24%; animation-delay: 1.8s; animation-duration: 10s; }
+    .fx-embers span:nth-child(3) { left: 38%; animation-delay: 3.1s; animation-duration: 7.5s; }
+    .fx-embers span:nth-child(4) { left: 52%; animation-delay: 0.9s; animation-duration: 11s; }
+    .fx-embers span:nth-child(5) { left: 66%; animation-delay: 2.5s; animation-duration: 9s; }
+    .fx-embers span:nth-child(6) { left: 80%; animation-delay: 4.2s; animation-duration: 8.5s; }
+    .fx-embers span:nth-child(7) { left: 91%; animation-delay: 1.2s; animation-duration: 10.5s; }
+    .fx-embers span:nth-child(8) { left: 16%; animation-delay: 5.0s; animation-duration: 9.5s; }
+    @keyframes emberRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      20% { opacity: 0.65; }
+      80% { opacity: 0.35; }
+      100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+    }
+
   </style>
 </head>
 <body>
+  <div id="bg-fx" aria-hidden="true">
+    <div class="fx-spotlight"></div>
+    <svg class="fx-barbell" viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="18" y="20" width="22" height="80" rx="6" fill="#22D3EE"/>
+      <rect x="44" y="30" width="18" height="60" rx="5" fill="#8B5CF6"/>
+      <rect x="66" y="42" width="12" height="36" rx="4" fill="#10B981"/>
+      <rect x="78" y="54" width="204" height="12" rx="4" fill="#E2E8F0"/>
+      <rect x="282" y="42" width="12" height="36" rx="4" fill="#10B981"/>
+      <rect x="298" y="30" width="18" height="60" rx="5" fill="#8B5CF6"/>
+      <rect x="320" y="20" width="22" height="80" rx="6" fill="#22D3EE"/>
+    </svg>
+    <svg class="fx-dumbbell" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="18" width="24" height="64" rx="7" fill="#8B5CF6"/>
+      <rect x="42" y="28" width="14" height="44" rx="5" fill="#22D3EE"/>
+      <rect x="56" y="44" width="88" height="12" rx="4" fill="#F8FAFC"/>
+      <rect x="144" y="28" width="14" height="44" rx="5" fill="#22D3EE"/>
+      <rect x="162" y="18" width="24" height="64" rx="7" fill="#8B5CF6"/>
+    </svg>
+    <svg class="fx-hex" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="60,6 108,33 108,87 60,114 12,87 12,33" stroke="#22D3EE" stroke-width="3" fill="none"/>
+      <polygon points="60,22 94,41 94,79 60,98 26,79 26,41" stroke="#10B981" stroke-width="2" fill="none"/>
+    </svg>
+    <svg class="fx-pulse" viewBox="0 0 600 80" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 45 H140 L165 45 L182 14 L202 72 L222 26 L238 45 H360 L382 45 L400 18 L418 66 L435 32 L450 45 H600" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="fx-grid"></div>
+    <div class="fx-embers">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <div class="app-shell">
@@ -842,7 +1141,7 @@
       <div class="card" id="warmupCard">
         <div class="card-title">
           <span>🔥 التسخين الإلزامي (5–8 دقائق)</span>
-          <span style="font-size:0.7rem;color:var(--muted);">قبل أول وزن ثقيل</span>
+          <span id="warmupSubLbl" style="font-size:0.7rem;color:var(--muted);">قبل أول وزن ثقيل</span>
         </div>
         <div class="warmup-list" id="warmupList"></div>
       </div>
@@ -883,7 +1182,7 @@
       </div>
       <div class="card">
         <div class="card-title">
-          <span>🍽️ أكل اليوم (<span id="foodDateLbl"></span>)</span>
+          <span id="foodTitleSpan">🍽️ أكل اليوم (<span id="foodDateLbl"></span>)</span>
           <span id="foodStatusBadge" style="font-size:0.7rem;color:var(--emerald);">Recomp</span>
         </div>
         <div class="kpi-grid-4">
@@ -892,19 +1191,19 @@
           <div class="kpi"><div class="kpi-val" id="fCarbNow" style="color:var(--amber);">0g</div><div class="kpi-lbl" id="fCarbGoal">/ --g كارب</div></div>
           <div class="kpi"><div class="kpi-val" id="fFatNow" style="color:var(--violet);">0g</div><div class="kpi-lbl" id="fFatGoal">/ --g دهون</div></div>
         </div>
-        <div style="font-size:0.7rem;color:var(--muted);">السعرات</div>
+        <div id="fLblCal" style="font-size:0.7rem;color:var(--muted);">السعرات</div>
         <div class="prog-track"><div class="prog-fill" id="fCalBar"></div></div>
-        <div style="font-size:0.7rem;color:var(--muted);margin-top:4px;">البروتين (الأولوية #1 فـ Recomp)</div>
+        <div id="fLblPro" style="font-size:0.7rem;color:var(--muted);margin-top:4px;">البروتين (الأولوية #1 فـ Recomp)</div>
         <div class="prog-track"><div class="prog-fill" id="fProBar" style="background:linear-gradient(90deg,var(--emerald),#34D399);"></div></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>⚡ إضافة سريعة (أكل مغربي يومي)</span></div>
+        <div class="card-title"><span id="titleQuickFood">⚡ إضافة سريعة (أكل مغربي يومي)</span></div>
         <div class="chip-wrap" id="quickFoodChips"></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>➕ إضافة وجبة مخصصة</span></div>
+        <div class="card-title"><span id="titleCustomMeal">➕ إضافة وجبة مخصصة</span></div>
         <div class="field" style="margin-bottom:8px;">
           <label for="mealName">اسم الوجبة</label>
           <input type="text" id="mealName" placeholder="مثلاً: طاجين دجاج بالخضر" />
@@ -929,12 +1228,12 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📋 الوجبات المسجلة اليوم</span></div>
+        <div class="card-title"><span id="titleTodayMeals">📋 الوجبات المسجلة اليوم</span></div>
         <div id="todayMealsList"></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>💧 عداد الماء اليومي</span></div>
+        <div class="card-title"><span id="titleWater">💧 عداد الماء اليومي</span></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
           <div style="font-size:1.15rem;font-weight:800;color:var(--cyan);" id="waterDisplay">0.00 / 3.5 L</div>
           <div style="display:flex;gap:6px;">
@@ -947,7 +1246,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>🥗 نموذج يوم كامل مقترح (Recomp)</span></div>
+        <div class="card-title"><span id="titleSamplePlan">🥗 نموذج يوم كامل مقترح (Recomp)</span></div>
         <div class="day-strip" id="mealDayStrip" style="margin-bottom:8px;"></div>
         <div id="sampleMealPlan"></div>
       </div>
@@ -956,7 +1255,7 @@
     <!-- VIEW 3: BODY & MACROS -->
     <section id="view-body" class="view">
       <div class="card">
-        <div class="card-title"><span>⚖️ تسجيل الوزن والقياسات</span></div>
+        <div class="card-title"><span id="titleBodyLog">⚖️ تسجيل الوزن والقياسات</span></div>
         <div class="form-grid">
           <div class="field"><label for="bwInput">الوزن الصباحي (kg)</label><input type="number" step="0.1" id="bwInput" placeholder="مثلاً 78.5" /></div>
           <div class="field"><label for="waistInput">محيط الخصر (cm)</label><input type="number" step="0.5" id="waistInput" placeholder="مثلاً 86" /></div>
@@ -969,7 +1268,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>🧮 حاسبة السعرات والماكروز (Recomp)</span></div>
+        <div class="card-title"><span id="titleMacroCalc">🧮 حاسبة السعرات والماكروز (Recomp)</span></div>
         <div class="form-grid">
           <div class="field"><label for="macWeight">الوزن (kg)</label><input type="number" id="macWeight" value="78" /></div>
           <div class="field"><label for="macHeight">الطول (cm)</label><input type="number" id="macHeight" value="178" /></div>
@@ -1011,7 +1310,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>تقدم التزام 2027</span>
+          <span id="titleGoalProg">تقدم التزام 2027</span>
           <span id="goalLabel" style="color:var(--emerald);">0 / 260 حصة</span>
         </div>
         <div class="prog-track"><div class="prog-fill" id="goalBar"></div></div>
@@ -1019,20 +1318,20 @@
 
       <div class="card">
         <div class="card-title">
-          <span>سجل الشهور — 2027</span>
+          <span id="titleYearCal">سجل الشهور — 2027</span>
           <select id="monthSelect" style="background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:0.78rem;"></select>
         </div>
         <div class="cal-grid" id="calendarGrid"></div>
-        <p class="muted-note" style="margin-top:8px;">اضغط على أي يوم لتحديده كمُنجَز أو إلغائه يدوياً.</p>
+        <p id="hintYearCal" class="muted-note" style="margin-top:8px;">اضغط على أي يوم لتحديده كمُنجَز أو إلغائه يدوياً.</p>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>🏆 أرقامك القياسية (Personal Records)</span></div>
+        <div class="card-title"><span id="titlePrBoard">🏆 أرقامك القياسية (Personal Records)</span></div>
         <div id="prBoard"></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📐 حاسبة أقصى وزن لتكرار واحد (1RM)</span></div>
+        <div class="card-title"><span id="titleOrm">📐 حاسبة أقصى وزن لتكرار واحد (1RM)</span></div>
         <div class="form-grid">
           <div class="field"><label for="ormKg">الوزن (kg)</label><input type="number" step="0.5" id="ormKg" placeholder="مثلاً 60" /></div>
           <div class="field"><label for="ormReps">عدد التكرارات</label><input type="number" id="ormReps" placeholder="مثلاً 8" /></div>
@@ -1042,7 +1341,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>آخر التمارين المسجلة</span></div>
+        <div class="card-title"><span id="titleRecentHist">آخر التمارين المسجلة</span></div>
         <div id="recentHistory"></div>
       </div>
     </section>
@@ -1050,7 +1349,7 @@
     <!-- VIEW 5: COACH & SAFE DATABASE -->
     <section id="view-coach" class="view">
       <div class="card">
-        <div class="card-title"><span>👤 البروفايل، الجنس، والبرنامج</span></div>
+        <div class="card-title"><span id="titleProfCard">👤 البروفايل، الجنس، والبرنامج</span></div>
         <p class="muted-note" id="profileSummary" style="margin-bottom:10px;"></p>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-cyan" id="editProfileCoachBtn">تعديل البروفايل والهدف</button>
@@ -1058,12 +1357,12 @@
         </div>
       </div>
       <div class="card">
-        <div class="card-title"><span>🤖 تشخيص المدرب الذكي (محلي)</span></div>
+        <div class="card-title"><span id="titleCoachDiag">🤖 تشخيص المدرب الذكي (محلي)</span></div>
         <div id="coachInsights"></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📊 مراجعة الأسبوع (Check-in)</span></div>
+        <div class="card-title"><span id="titleCheckin">📊 مراجعة الأسبوع (Check-in)</span></div>
         <div class="form-grid-3">
           <div class="field"><label for="chkSleep">معدل النوم (س)</label><input type="number" step="0.5" id="chkSleep" value="7.5" /></div>
           <div class="field"><label for="chkEnergy">الطاقة (1-10)</label><input type="number" min="1" max="10" id="chkEnergy" value="8" /></div>
@@ -1078,7 +1377,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>🗄️ قاعدة البيانات الآمنة (باش تشاركها معايا)</span>
+          <span id="titleDbCard">🗄️ قاعدة البيانات الآمنة (باش تشاركها معايا)</span>
           <span style="font-size:0.68rem;color:var(--emerald);" id="dbStatusLbl">v2 • آمنة</span>
         </div>
         <p class="muted-note" style="margin-bottom:10px;">
@@ -1095,7 +1394,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📱 طريقة التثبيت فالهاتف</span></div>
+        <div class="card-title"><span id="titleInstall">📱 طريقة التثبيت فالهاتف</span></div>
         <p class="muted-note" style="margin-bottom:6px;">
           <strong style="color:var(--cyan);">Android (Chrome):</strong> القائمة <strong>⋮</strong> ← <strong>Add to Home screen</strong>.
         </p>
@@ -1712,6 +2011,23 @@
         } catch (e) {}
       }
 
+
+      function burstConfetti() {
+        const colors = ["#22D3EE", "#10B981", "#8B5CF6", "#F59E0B", "#F472B6"];
+        for (let i = 0; i < 28; i++) {
+          const el = document.createElement("div");
+          el.className = "confetti-p";
+          el.style.background = colors[i % colors.length];
+          const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.3;
+          const dist = 80 + Math.random() * 140;
+          el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          el.style.setProperty("--dy", `${Math.sin(angle) * dist - 40}px`);
+          el.style.setProperty("--rot", `${(Math.random() - 0.5) * 720}deg`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1000);
+        }
+      }
+
       function toast(msg) {
         const el = document.getElementById("toast");
         el.textContent = msg;
@@ -1763,26 +2079,26 @@
         clearInterval(timerInt);
         timerInt = null;
         timerSec = sec;
-        document.getElementById("tToggle").textContent = "ابدأ";
+        document.getElementById("tToggle").textContent = (typeof I18N !== "undefined" ? I18N[curLang()].timerStart : "Start");
         updateTimerUI();
       }
       function toggleTimer() {
         if (timerInt) {
           clearInterval(timerInt);
           timerInt = null;
-          document.getElementById("tToggle").textContent = "ابدأ";
+          document.getElementById("tToggle").textContent = (typeof I18N !== "undefined" ? I18N[curLang()].timerStart : "Start");
           return;
         }
-        document.getElementById("tToggle").textContent = "إيقاف";
+        document.getElementById("tToggle").textContent = (typeof I18N !== "undefined" ? I18N[curLang()].timerStop : "Pause");
         timerInt = setInterval(() => {
           timerSec--;
           if (timerSec <= 0) {
             clearInterval(timerInt);
             timerInt = null;
             timerSec = 0;
-            document.getElementById("tToggle").textContent = "ابدأ";
+            document.getElementById("tToggle").textContent = (typeof I18N !== "undefined" ? I18N[curLang()].timerStart : "Start");
             beep();
-            toast("انتهت الراحة! يلا للمجموعة الجاية");
+            toast(curLang() === "fr" ? "Repos terminé ! Série suivante" : curLang() === "en" ? "Rest done! Next set" : "انتهت الراحة! يلا للمجموعة الجاية");
           }
           updateTimerUI();
         }, 1000);
@@ -1904,9 +2220,7 @@
       function renderExercises() {
         const prog = activeProgram();
         const day = prog.find(d => d.id === state.activeDayId) || prog[0];
-        document.getElementById("dayCoachBanner").innerHTML = state.ramadanMode
-          ? `<strong>🌙 وضع رمضان (${day.sub}):</strong> الحصة مخففة لـ 40–45 دقيقة (نقص مجموعة واحدة من كل تمرين للحفاظ على العضل). أفضل وقت: بعد الفطور بساعتين + توزيع 3.5L ماء بين الفطور والسحور.`
-          : `<strong>🤖 المدرب (${day.sub}):</strong> ${day.coachMsg}`;
+        document.getElementById("dayCoachBanner").innerHTML = trDayBanner(day);
 
         const warmupCard = document.getElementById("warmupCard");
         const warmupList = document.getElementById("warmupList");
@@ -1925,7 +2239,7 @@
         restCard.style.display = "none";
         noteCard.style.display = "block";
 
-        warmupList.innerHTML = day.warmup.map((w, i) => `<div class="warmup-item"><span>${i + 1}. ${w}</span></div>`).join("");
+        warmupList.innerHTML = trWarmupList(day).map((w, i) => `<div class="warmup-item"><span>${i + 1}. ${w}</span></div>`).join("");
 
         day.exercises.forEach(ex => {
           const last = state.lastWeights[ex.id];
@@ -1936,8 +2250,8 @@
           header.className = "ex-header";
           header.innerHTML = `
             <div>
-              <div class="ex-name">${ex.name}</div>
-              <div class="ex-meta">العضلة: ${ex.muscle}${last ? ` • آخر مرة: ${last.kg || 0}kg × ${last.reps || "-"}` : ""}</div>
+              <div class="ex-name">${trExName(ex.name)}</div>
+              <div class="ex-meta">${LD().muscle} ${trMuscle(ex.muscle)}${last ? ` • ${LD().last} ${last.kg || 0}kg × ${last.reps || "-"}` : ""}</div>
             </div>
             <div class="ex-badge">${(state.ramadanMode && ex.sets > 2 ? ex.sets - 1 : ex.sets)}×${ex.reps}</div>
           `;
@@ -1947,7 +2261,7 @@
             const ov = document.createElement("div");
             ov.className = "ex-overload";
             const nextKg = (parseFloat(last.kg) + 2.5).toFixed(1).replace(/\.0$/, "");
-            ov.textContent = `↗ اقتراح المدرب: حاول تجيب +1 تكرار أو جرّب ${nextKg}kg إذا كان الوزن ساهل.`;
+            ov.textContent = LD().overload(nextKg);
             card.appendChild(ov);
           }
 
@@ -1960,10 +2274,10 @@
           tipBox.innerHTML = `
             <div class="demo-stage">
               ${demo.svg}
-              <div class="demo-caption">الإيقاع: ${demo.tempo}</div>
+              <div class="demo-caption">${LD().tempoLbl} ${demo.tempo}</div>
             </div>
-            <div><strong>التنفيذ الصحيح:</strong> ${ex.cue}</div>
-            <div style="margin-top:4px;color:var(--cyan);"><strong>البديل:</strong> ${ex.alt}</div>
+            <div><strong>${LD().formLbl}</strong> ${trCue(ex)}</div>
+            <div style="margin-top:4px;color:var(--cyan);"><strong>${LD().altLbl}</strong> ${ex.alt}</div>
             <div class="demo-actions">
               <a class="yt-short-btn" href="${demo.ytUrl}" target="_blank" rel="noopener noreferrer">${I18N[curLang()].ytBtn}</a>
             </div>
@@ -1986,13 +2300,13 @@
             kgIn.type = "number";
             kgIn.step = "0.5";
             kgIn.className = "set-input";
-            kgIn.placeholder = "الوزن kg";
+            kgIn.placeholder = LD().kgPh;
             kgIn.value = saved.kg || "";
 
             const repIn = document.createElement("input");
             repIn.type = "number";
             repIn.className = "set-input";
-            repIn.placeholder = "التكرار";
+            repIn.placeholder = LD().repPh;
             repIn.value = saved.reps || "";
 
             const chk = document.createElement("button");
@@ -2071,6 +2385,7 @@
         saveState();
         renderExercises();
         updateHeaderStreak();
+        burstConfetti();
         toast(`برافو! تحفظات ${day.label} (${Math.round(vol)} kg)`);
       });
 
@@ -2080,10 +2395,10 @@
         if (strip) {
           strip.innerHTML = "";
           const todayIdx = new Date().getDay();
-          WEEK_DAYS_SHORT.forEach((lbl, idx) => {
+          LD().daysShort.forEach((lbl, idx) => {
             const b = document.createElement("button");
             b.className = "day-pill" + (idx === selectedMealDay ? " active" : "");
-            b.textContent = idx === todayIdx ? `${lbl} • اليوم` : lbl;
+            b.textContent = idx === todayIdx ? `${lbl} • ${LD().todayTag}` : lbl;
             b.addEventListener("click", () => {
               selectedMealDay = idx;
               renderSampleMeals();
@@ -2094,8 +2409,8 @@
         const weekSet = state.ramadanMode ? MEAL_PLANS_RAMADAN : (isPhaseOne() ? MEAL_PLANS_P1 : MEAL_PLANS_P2);
         const list = weekSet[selectedMealDay] || weekSet[0];
         document.getElementById("sampleMealPlan").innerHTML =
-          `<div style="font-size:0.74rem;color:var(--cyan);font-weight:700;margin-bottom:6px;">📅 برنامج ${WEEK_DAYS_FULL[selectedMealDay]}</div>` +
-          list.map(m => `<div class="meal-plan-item"><strong>${m.title}:</strong> ${m.desc}</div>`).join("");
+          `<div style="font-size:0.74rem;color:var(--cyan);font-weight:700;margin-bottom:6px;">${LD().planDay(LD().daysFull[selectedMealDay])}</div>` +
+          list.map(m => `<div class="meal-plan-item"><strong>${trMealTitle(m.title)}:</strong> ${trMealDesc(m.desc)}</div>`).join("");
       }
 
       function syncModeButtons() {
@@ -2126,7 +2441,7 @@
         (isPhaseOne() ? QUICK_FOODS_PHASE1 : QUICK_FOODS_PHASE2).forEach(f => {
           const btn = document.createElement("button");
           btn.className = "food-chip";
-          btn.textContent = `+ ${f.name} (${f.pro}g P)`;
+          btn.textContent = `+ ${trFoodName(f.name)} (${f.pro}g P)`;
           btn.addEventListener("click", () => addMealEntry(f));
           wrap.appendChild(btn);
         });
@@ -2168,7 +2483,7 @@
 
       function renderFood() {
         const ds = todayStr();
-        document.getElementById("foodDateLbl").textContent = ds;
+        const ft = document.getElementById("foodTitleSpan"); if (ft) ft.innerHTML = `${LD().foodToday('<span id="foodDateLbl">' + ds + '</span>')}`; else document.getElementById("foodDateLbl").textContent = ds;
         const targets = state.macroTargets || computeMacroTargets(state.macros);
         const meals = state.mealLogs[ds] || [];
         const sums = meals.reduce((a, m) => ({
@@ -2179,13 +2494,13 @@
         }), { cal: 0, pro: 0, carb: 0, fat: 0 });
 
         document.getElementById("fCalNow").textContent = sums.cal;
-        document.getElementById("fCalGoal").textContent = `/ ${targets.cal} سعرة`;
+        document.getElementById("fCalGoal").textContent = `/ ${targets.cal} ${LD().calUnit}`;
         document.getElementById("fProNow").textContent = `${sums.pro}g`;
-        document.getElementById("fProGoal").textContent = `/ ${targets.pro}g بروتين`;
+        document.getElementById("fProGoal").textContent = `/ ${targets.pro}g ${LD().proUnit}`;
         document.getElementById("fCarbNow").textContent = `${sums.carb}g`;
-        document.getElementById("fCarbGoal").textContent = `/ ${targets.carb}g كارب`;
+        document.getElementById("fCarbGoal").textContent = `/ ${targets.carb}g ${LD().carbUnit}`;
         document.getElementById("fFatNow").textContent = `${sums.fat}g`;
-        document.getElementById("fFatGoal").textContent = `/ ${targets.fat}g دهون`;
+        document.getElementById("fFatGoal").textContent = `/ ${targets.fat}g ${LD().fatUnit}`;
 
         document.getElementById("fCalBar").style.width = `${Math.min(100, (sums.cal / Math.max(1, targets.cal)) * 100)}%`;
         document.getElementById("fProBar").style.width = `${Math.min(100, (sums.pro / Math.max(1, targets.pro)) * 100)}%`;
@@ -2193,7 +2508,7 @@
         const list = document.getElementById("todayMealsList");
         list.innerHTML = "";
         if (!meals.length) {
-          list.innerHTML = `<p class="muted-note">باقي ما سجلتيش أكل اليوم. استعمل الأزرار السريعة الفوق!</p>`;
+          list.innerHTML = `<p class="muted-note">${LD().noMeals}</p>`;
         } else {
           meals.forEach(m => {
             const div = document.createElement("div");
@@ -2262,7 +2577,7 @@
         const svg = document.getElementById("weightChart");
         const logs = state.bodyLogs;
         if (logs.length < 2) {
-          svg.innerHTML = `<text x="180" y="75" text-anchor="middle" fill="#94A3B8" font-size="13">سجل قياسين أو أكثر باش يبان منحنى تطورك</text>`;
+          svg.innerHTML = `<text x="180" y="75" text-anchor="middle" fill="#94A3B8" font-size="13">${curLang() === "fr" ? "Ajoute 2 mesures ou plus pour voir la courbe" : curLang() === "en" ? "Log 2+ weigh-ins to see your progress chart" : "سجل قياسين أو أكثر باش يبان منحنى تطورك"}</text>`;
           return;
         }
         const vals = logs.map(l => l.weight);
@@ -2347,21 +2662,22 @@
       }
 
       function getLevel(count) {
-        if (count >= 200) return "Lv.5 • أسطورة 2027 👑";
-        if (count >= 120) return "Lv.4 • وحش القاعة 🔥";
-        if (count >= 60) return "Lv.3 • مقاتل ثابت 💪";
-        if (count >= 20) return "Lv.2 • ملتزم ⚡";
-        return "Lv.1 • بداية قوية 🚀";
+        const lv = LD().levels;
+        if (count >= 200) return lv[4];
+        if (count >= 120) return lv[3];
+        if (count >= 60) return lv[2];
+        if (count >= 20) return lv[1];
+        return lv[0];
       }
       function updateHeaderStreak() {
+        const ld = LD();
         const count = Object.keys(state.completedDays).length;
-        document.getElementById("headerStreak").textContent = `🔥 ${count} حصة`;
+        document.getElementById("headerStreak").textContent = ld.sessions(count);
         document.getElementById("headerXp").textContent = getLevel(count);
         const nm = state.profile && state.profile.name ? state.profile.name.trim() : "";
-        document.getElementById("headerTitle").textContent = nm ? `◈ أهلاً، ${nm}` : "◈ IRON 2027 PRO";
-        const splitLabels = { ppl: "PPL 6 أيام", ul: "Upper/Lower 4 أيام", glutes: "نحت وأرداف 4 أيام" };
+        document.getElementById("headerTitle").textContent = ld.greet(nm);
         const goalLbl = state.macros.goalDelta <= -350 ? "Cut" : state.macros.goalDelta >= 150 ? "Bulk" : state.macros.goalDelta === 0 ? "Maintain" : "Recomp";
-        document.getElementById("headerSub").textContent = `${splitLabels[state.profile?.splitId || "ppl"]} • ${goalLbl} • أوفلاين`;
+        document.getElementById("headerSub").textContent = `${ld.splits[state.profile?.splitId || "ppl"]} • ${goalLbl} • ${ld.offline}`;
       }
 
       const monthSel = document.getElementById("monthSelect");
@@ -2405,7 +2721,7 @@
         document.getElementById("kpiStreak").textContent = st.longest;
         document.getElementById("kpiVolume").textContent = (volKg / 1000).toFixed(1);
         document.getElementById("kpiGoalPct").textContent = `${pct}%`;
-        document.getElementById("goalLabel").textContent = `${total} / ${GOAL_WORKOUTS} حصة`;
+        document.getElementById("goalLabel").textContent = LD().goalLbl(total, GOAL_WORKOUTS);
         document.getElementById("goalBar").style.width = `${pct}%`;
 
         renderCalendar();
@@ -2413,7 +2729,7 @@
         const prBox = document.getElementById("prBoard");
         const prs = Object.values(state.personalRecords || {});
         if (!prs.length) {
-          prBox.innerHTML = `<p class="muted-note">سجّل أوزانك فتبويب "اليوم" باش يبدا جدول الأرقام القياسية يتعمّر.</p>`;
+          prBox.innerHTML = `<p class="muted-note">${LD().noPr}</p>`;
         } else {
           prBox.innerHTML = prs.slice(0, 10).map(p =>
             `<div class="hist-item"><span><strong>${p.name}</strong></span><span style="color:var(--amber);font-weight:800;">${p.kg}kg × ${p.reps}</span></div>`
@@ -2423,7 +2739,7 @@
         const histBox = document.getElementById("recentHistory");
         histBox.innerHTML = "";
         if (!state.history.length) {
-          histBox.innerHTML = `<p class="muted-note">باقي ما سجلتيش أول تمرين. سير لتبويب "اليوم" وبدا!</p>`;
+          histBox.innerHTML = `<p class="muted-note">${LD().noHist}</p>`;
         } else {
           state.history.slice(0, 12).forEach(h => {
             const div = document.createElement("div");
@@ -2479,37 +2795,37 @@
         const notes = [];
 
         if (m.totalWorkouts === 0) {
-          notes.push({ cls: "", text: "<strong>بداية الرحلة:</strong> باقي ما عندك حتى حصة مسجلة. سجّل أول تمرين اليوم وأول قياس وزن الصباح باش نبدا نحلل تطورك!" });
+          notes.push({ cls: "", text: LD().cStart });
         } else {
-          notes.push({ cls: "good", text: `<strong>الالتزام:</strong> راك منجز <strong>${m.totalWorkouts} حصة</strong> (${m.totalVolumeTons} طن حجم إجمالي) وأطول سلسلة ${m.longestStreak} أيام.` });
+          notes.push({ cls: "good", text: LD().cCons(m.totalWorkouts, m.totalVolumeTons, m.longestStreak) });
         }
 
         if (m.avgProteinLast7LoggedDays > 0) {
           if (m.avgProteinLast7LoggedDays >= t.pro * 0.9) {
-            notes.push({ cls: "good", text: `<strong>البروتين ممتاز:</strong> معدلك ${m.avgProteinLast7LoggedDays}g فاليوم (الهدف ${t.pro}g). كمل هكا باش تبني العضل وتحرق الدهون.` });
+            notes.push({ cls: "good", text: LD().cProOk(m.avgProteinLast7LoggedDays, t.pro) });
           } else {
-            notes.push({ cls: "warn", text: `<strong>تنبيه البروتين:</strong> معدلك ${m.avgProteinLast7LoggedDays}g أقل من هدفك (${t.pro}g). زيد علبة طون، 3 بيضات، أو سكوب بروتين فاليوم.` });
+            notes.push({ cls: "warn", text: LD().cProLow(m.avgProteinLast7LoggedDays, t.pro) });
           }
         } else {
-          notes.push({ cls: "", text: "<strong>الأكل:</strong> سجّل وجباتك فتبويب «الأكل» باش نعرف واش كتوصل لهدف البروتين والسعرات." });
+          notes.push({ cls: "", text: LD().cFoodEmpty });
         }
 
         if (m.weightDeltaKg !== null) {
-          notes.push({ cls: "good", text: `<strong>الوزن والخصر:</strong> التغير الكلي ${m.weightDeltaKg > 0 ? "+" : ""}${m.weightDeltaKg}kg${m.waistDeltaCm !== null ? ` • الخصر ${m.waistDeltaCm > 0 ? "+" : ""}${m.waistDeltaCm}cm` : ""}. إذا الخصر كينقص والوزن ثابت، هذا أفضل سيناريو فـ Recomp!` });
+          notes.push({ cls: "good", text: LD().cWeight((m.weightDeltaKg > 0 ? "+" : "") + m.weightDeltaKg, m.waistDeltaCm !== null ? ` • ${(m.waistDeltaCm > 0 ? "+" : "")}${m.waistDeltaCm}cm` : "") });
         }
 
         const lastChk = (state.weeklyCheckins || [])[0];
         if (lastChk && lastChk.sleep < 6.5) {
-          notes.push({ cls: "warn", text: `<strong>تنبيه الاستشفاء:</strong> آخر معدل نوم كان ${lastChk.sleep} ساعات. قلة النوم كتضعف الأداء وكتبطئ حرق الدهون.` });
+          notes.push({ cls: "warn", text: LD().cSleep(lastChk.sleep) });
         }
         if (state.ramadanMode) {
-          notes.push({ cls: "good", text: "<strong>🌙 وضع رمضان مفعّل:</strong> المجموعات مخففة تلقائياً (-1 مجموعة لكل تمرين) والوجبات محوّلة لنظام الفطور والسحور." });
+          notes.push({ cls: "good", text: LD().cRam });
         }
         box.innerHTML = notes.map(n => `<div class="insight-item ${n.cls}">${n.text}</div>`).join("");
-        document.getElementById("dbStatusLbl").textContent = `v2 • ${m.totalWorkouts} حصة • ${state.bodyLogs.length} قياس`;
+        document.getElementById("dbStatusLbl").textContent = LD().dbStat(m.totalWorkouts, state.bodyLogs.length);
         const splitNames = { ppl: "PPL (6 أيام)", ul: "Upper/Lower (4 أيام)", glutes: "نحت وأرداف (4 أيام)" };
-        const gLabel = state.profile?.gender === "female" ? "أنثى ♀" : "ذكر ♂";
-        document.getElementById("profileSummary").textContent = `${state.profile?.name || "بدون اسم"} • ${gLabel} • ${splitNames[state.profile?.splitId || "ppl"]} • هدف السعرات: ${t.cal} kcal / البروتين: ${t.pro}g`;
+        const gLabel = LD().genders[state.profile?.gender || "male"];
+        document.getElementById("profileSummary").textContent = LD().profSum(state.profile?.name || "—", gLabel, LD().splits[state.profile?.splitId || "ppl"], t.cal, t.pro);
       }
 
       document.getElementById("saveCheckinBtn").addEventListener("click", () => {
@@ -2877,6 +3193,439 @@
         }
       };
 
+      const LANG_DATA = {
+        ar: {
+          daysShort: ["أحد", "إثن", "ثلث", "أرب", "خمس", "جمع", "سبت"],
+          daysFull: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+          months: ["يناير 2027","فبراير 2027","مارس 2027","أبريل 2027","مايو 2027","يونيو 2027","يوليو 2027","أغسطس 2027","سبتمبر 2027","أكتوبر 2027","نوفمبر 2027","ديسمبر 2027"],
+          greet: (nm) => nm ? `◈ أهلاً، ${nm}` : "◈ IRON 2027 PRO",
+          offline: "أوفلاين",
+          sessions: (n) => `🔥 ${n} حصة`,
+          levels: ["Lv.1 • بداية قوية 🚀","Lv.2 • ملتزم ⚡","Lv.3 • مقاتل ثابت 💪","Lv.4 • وحش القاعة 🔥","Lv.5 • أسطورة 2027 👑"],
+          splits: { ppl: "PPL 6 أيام", ul: "Upper/Lower 4 أيام", glutes: "نحت وأرداف 4 أيام" },
+          muscle: "العضلة:",
+          last: "آخر مرة:",
+          kgPh: "الوزن kg",
+          repPh: "التكرار",
+          formLbl: "التنفيذ الصحيح:",
+          altLbl: "البديل:",
+          tempoLbl: "الإيقاع:",
+          overload: (kg) => `↗ اقتراح المدرب: حاول تجيب +1 تكرار أو جرّب ${kg}kg إذا كان الوزن ساهل.`,
+          coachLbl: "🤖 المدرب",
+          ramadanLbl: "🌙 وضع رمضان",
+          ramadanDesc: "الحصة مخففة لـ 40–45 دقيقة (نقص مجموعة واحدة من كل تمرين). أفضل وقت: بعد الفطور بساعتين + توزيع 3.5L ماء.",
+          restTitle: "يوم استشفاء ونمو عضلي",
+          restDesc: "العضلة كتكبر وقت الراحة! ركّز اليوم على 8,000–10,000 خطوة، كمل البروتين ديالك، 3.5L ماء، ونوم 7–8 ساعات.",
+          foodToday: (d) => `🍽️ أكل اليوم (${d})`,
+          calUnit: "سعرة", proUnit: "بروتين", carbUnit: "كارب", fatUnit: "دهون",
+          noMeals: "${LD().noMeals}",
+          noPr: "سجّل أوزانك فتبويب اليوم باش يبدا جدول الأرقام القياسية يتعمّر.",
+          noHist: "باقي ما سجلتيش أول تمرين. سير لتبويب اليوم وبدا!",
+          planDay: (d) => `📅 برنامج ${d}`,
+          todayTag: "اليوم",
+          kpiLbls: ["إجمالي الحصص 2027", "أطول سلسلة (أيام)", "الحجم الإجمالي (طن)", "من هدف 260 حصة"],
+          goalLbl: (n, g) => `${n} / ${g} حصة`,
+          calHint: "اضغط على أي يوم لتحديده كمُنجَز أو إلغائه يدوياً.",
+          delTitle: "تأكيد المسح",
+          delDesc: "واش متأكد بغيتي تمسح جميع التمارين والوجبات والقياسات؟ تأكد أنك صدّرت نسخة احتياطية قبل المسح.",
+          delYes: "نعم، امسح",
+          genders: { male: "ذكر ♂", female: "أنثى ♀" },
+          profSum: (nm, g, sp, cal, pro) => `${nm} • ${g} • ${sp} • هدف السعرات: ${cal} kcal / البروتين: ${pro}g`,
+          dbStat: (w, b) => `v2 • ${w} حصة • ${b} قياس`,
+          cStart: "<strong>بداية الرحلة:</strong> باقي ما عندك حتى حصة مسجلة. سجّل أول تمرين وأول قياس باش نبدا نحلل تطورك!",
+          cCons: (w, v, s) => `<strong>الالتزام:</strong> راك منجز <strong>${w} حصة</strong> (${v} طن حجم إجمالي) وأطول سلسلة ${s} أيام.`,
+          cProOk: (a, t) => `<strong>البروتين ممتاز:</strong> معدلك ${a}g فاليوم (الهدف ${t}g).`,
+          cProLow: (a, t) => `<strong>تنبيه البروتين:</strong> معدلك ${a}g أقل من هدفك (${t}g).`,
+          cFoodEmpty: "<strong>الأكل:</strong> سجّل وجباتك فتبويب الأكل باش نعرف واش كتوصل لهدفك.",
+          cWeight: (dw, ws) => `<strong>الوزن والخصر:</strong> التغير الكلي ${dw}kg${ws}.`,
+          cRam: "<strong>🌙 وضع رمضان مفعّل:</strong> المجموعات مخففة تلقائياً (-1 مجموعة) والوجبات محوّلة لنظام الفطور والسحور.",
+          cSleep: (s) => `<strong>تنبيه الاستشفاء:</strong> آخر معدل نوم كان ${s} ساعات.`,
+          mealTypes: ["فطور","غداء","سناك / قبل التمرين","عشاء"],
+          goalOpts: ["Recomp — حرق دهون + بناء عضل (-200 kcal)","Cut — تنشيف وحرق دهون (-450 kcal)","Bulk — تضخيم نظيف (+250 kcal)","Maintain — ثبات ولياقة (0 kcal)"],
+          splitOpts: ["PPL — 6 أيام (شامل)","Upper / Lower — 4 أيام","نحت وأرداف — 4 أيام"],
+          dietOpts: ["قائمة كاملة (بيض كامل، حليب، دجاج، سمك...)","قائمة خفيفة (تلقائي إلى 28 فبراير ثم كاملة)"],
+          bodyLbls: ["الوزن الصباحي (kg)","محيط الخصر (cm)","الصدر (cm - اختياري)","الذراع (cm - اختياري)"],
+          macLbls: ["سعرة يومياً","بروتين (g)","كارب (g)","دهون (g)"],
+          chkLbls: ["معدل النوم (س)","الطاقة (1-10)","التعب/الألم (1-10)"],
+          ormPh: ["الوزن (kg)","عدد التكرارات"]
+        },
+        fr: {
+          daysShort: ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
+          daysFull: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
+          months: ["Janvier 2027","Février 2027","Mars 2027","Avril 2027","Mai 2027","Juin 2027","Juillet 2027","Août 2027","Septembre 2027","Octobre 2027","Novembre 2027","Décembre 2027"],
+          greet: (nm) => nm ? `◈ Salut, ${nm}` : "◈ IRON 2027 PRO",
+          offline: "Hors ligne",
+          sessions: (n) => `🔥 ${n} séance${n > 1 ? "s" : ""}`,
+          levels: ["Lv.1 • Débutant motivé 🚀","Lv.2 • Régulier ⚡","Lv.3 • Solide 💪","Lv.4 • Machine 🔥","Lv.5 • Légende 2027 👑"],
+          splits: { ppl: "PPL 6 jours", ul: "Upper/Lower 4 jours", glutes: "Fessiers & Galbe 4j" },
+          muscle: "Muscle :",
+          last: "Dernier :",
+          kgPh: "Poids kg",
+          repPh: "Rép.",
+          formLbl: "Exécution :",
+          altLbl: "Alternative :",
+          tempoLbl: "Tempo :",
+          overload: (kg) => `↗ Conseil Coach : tente +1 rep ou essaie ${kg}kg si c'était facile.`,
+          coachLbl: "🤖 Coach",
+          ramadanLbl: "🌙 Mode Ramadan",
+          ramadanDesc: "Séance allégée de 40–45 min (-1 série/exo). Idéal 2h après le ftour + 3,5L d'eau répartis.",
+          restTitle: "Jour de récupération",
+          restDesc: "Le muscle grandit au repos ! Vise 8 000–10 000 pas, tes protéines, 3,5L d'eau et 7–8h de sommeil.",
+          foodToday: (d) => `🍽️ Repas du jour (${d})`,
+          calUnit: "kcal", proUnit: "Prot.", carbUnit: "Gluc.", fatUnit: "Lip.",
+          noMeals: "Aucun repas enregistré aujourd'hui. Utilise les boutons rapides ci-dessus !",
+          noPr: "Enregistre tes poids dans l'onglet Jour pour voir tes records personnels.",
+          noHist: "Aucune séance encore. Va dans l'onglet Jour pour commencer !",
+          planDay: (d) => `📅 Menu du ${d}`,
+          todayTag: "Auj.",
+          kpiLbls: ["Séances 2027", "Meilleure série (j)", "Volume total (t)", "Objectif 260 séances"],
+          goalLbl: (n, g) => `${n} / ${g} séances`,
+          calHint: "Appuie sur un jour pour le marquer ou le décocher manuellement.",
+          delTitle: "Confirmer la suppression",
+          delDesc: "Es-tu sûr de vouloir effacer toutes tes données ? Pense à exporter une sauvegarde JSON avant.",
+          delYes: "Oui, effacer",
+          genders: { male: "Homme ♂", female: "Femme ♀" },
+          profSum: (nm, g, sp, cal, pro) => `${nm} • ${g} • ${sp} • Objectif : ${cal} kcal / Protéines : ${pro}g`,
+          dbStat: (w, b) => `v2 • ${w} séances • ${b} mesures`,
+          cStart: "<strong>Début :</strong> Aucune séance enregistrée. Ajoute ta première séance et ton poids pour lancer l'analyse !",
+          cCons: (w, v, s) => `<strong>Régularité :</strong> <strong>${w} séances</strong> (${v} t au total), meilleure série : ${s} jours.`,
+          cProOk: (a, t) => `<strong>Protéines au top :</strong> moyenne ${a}g/j (objectif ${t}g).`,
+          cProLow: (a, t) => `<strong>Alerte protéines :</strong> moyenne ${a}g sous l'objectif (${t}g).`,
+          cFoodEmpty: "<strong>Nutrition :</strong> Enregistre tes repas dans l'onglet Repas pour suivre tes macros.",
+          cWeight: (dw, ws) => `<strong>Poids & taille :</strong> évolution totale ${dw}kg${ws}.`,
+          cRam: "<strong>🌙 Mode Ramadan actif :</strong> séries allégées (-1) et menu adapté Ftour / Suhoor.",
+          cSleep: (s) => `<strong>Récupération :</strong> sommeil moyen ${s}h. Vise 7–8h pour optimiser les progrès.`,
+          mealTypes: ["Petit-déj","Déjeuner","Collation / Pré-workout","Dîner"],
+          goalOpts: ["Recomp — Perte gras + muscle (-200 kcal)","Sèche — Cut rapide (-450 kcal)","Prise de masse propre (+250 kcal)","Maintien (0 kcal)"],
+          splitOpts: ["PPL — 6 jours (complet)","Upper / Lower — 4 jours","Fessiers & Galbe — 4 jours"],
+          dietOpts: ["Menu complet (œufs entiers, laitage, poulet...)","Menu léger (auto jusqu'au 28 fév.)"],
+          bodyLbls: ["Poids du matin (kg)","Tour de taille (cm)","Poitrine (cm - opt.)","Bras (cm - opt.)"],
+          macLbls: ["kcal / jour","Protéines (g)","Glucides (g)","Lipides (g)"],
+          chkLbls: ["Sommeil moy. (h)","Énergie (1-10)","Courbatures (1-10)"],
+          ormPh: ["Poids (kg)","Répétitions"]
+        },
+        en: {
+          daysShort: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          daysFull: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          months: ["January 2027","February 2027","March 2027","April 2027","May 2027","June 2027","July 2027","August 2027","September 2027","October 2027","November 2027","December 2027"],
+          greet: (nm) => nm ? `◈ Hi, ${nm}` : "◈ IRON 2027 PRO",
+          offline: "Offline",
+          sessions: (n) => `🔥 ${n} workout${n === 1 ? "" : "s"}`,
+          levels: ["Lv.1 • Strong Start 🚀","Lv.2 • Consistent ⚡","Lv.3 • Committed 💪","Lv.4 • Gym Beast 🔥","Lv.5 • 2027 Legend 👑"],
+          splits: { ppl: "PPL 6 days", ul: "Upper/Lower 4 days", glutes: "Glutes & Sculpt 4d" },
+          muscle: "Muscle:",
+          last: "Last:",
+          kgPh: "Weight kg",
+          repPh: "Reps",
+          formLbl: "Proper Form:",
+          altLbl: "Alternative:",
+          tempoLbl: "Tempo:",
+          overload: (kg) => `↗ Coach Tip: aim for +1 rep or try ${kg}kg if last time felt easy.`,
+          coachLbl: "🤖 Coach",
+          ramadanLbl: "🌙 Ramadan Mode",
+          ramadanDesc: "Shortened 40–45 min session (-1 set/exercise). Best time: 2h after Iftar + 3.5L water spread out.",
+          restTitle: "Recovery & Growth Day",
+          restDesc: "Muscles grow at rest! Aim for 8,000–10,000 steps, hit your protein, 3.5L water, and 7–8h sleep.",
+          foodToday: (d) => `🍽️ Today's Food (${d})`,
+          calUnit: "kcal", proUnit: "Protein", carbUnit: "Carbs", fatUnit: "Fat",
+          noMeals: "No meals logged today. Use the quick-add buttons above!",
+          noPr: "Log your lifts in the Today tab to build your PR board.",
+          noHist: "No workouts logged yet. Head to Today to start!",
+          planDay: (d) => `📅 ${d} Meal Plan`,
+          todayTag: "Today",
+          kpiLbls: ["Total Workouts 2027", "Longest Streak (d)", "Total Volume (t)", "of 260 Goal"],
+          goalLbl: (n, g) => `${n} / ${g} workouts`,
+          calHint: "Tap any day to mark or unmark it manually.",
+          delTitle: "Confirm Reset",
+          delDesc: "Are you sure you want to delete all logged workouts, meals, and measurements? Export a JSON backup first.",
+          delYes: "Yes, Reset",
+          genders: { male: "Male ♂", female: "Female ♀" },
+          profSum: (nm, g, sp, cal, pro) => `${nm} • ${g} • ${sp} • Target: ${cal} kcal / Protein: ${pro}g`,
+          dbStat: (w, b) => `v2 • ${w} workouts • ${b} logs`,
+          cStart: "<strong>Getting Started:</strong> No workouts yet. Log your first session and weigh-in to unlock insights!",
+          cCons: (w, v, s) => `<strong>Consistency:</strong> <strong>${w} workouts</strong> (${v} t total volume), longest streak: ${s} days.`,
+          cProOk: (a, t) => `<strong>Great Protein:</strong> averaging ${a}g/day (target ${t}g).`,
+          cProLow: (a, t) => `<strong>Protein Alert:</strong> averaging ${a}g, below target (${t}g).`,
+          cFoodEmpty: "<strong>Nutrition:</strong> Log meals in the Food tab to track your daily targets.",
+          cWeight: (dw, ws) => `<strong>Weight & Waist:</strong> total change ${dw}kg${ws}.`,
+          cRam: "<strong>🌙 Ramadan Mode ON:</strong> volume reduced (-1 set) and meal plan switched to Iftar / Suhoor.",
+          cSleep: (s) => `<strong>Recovery Alert:</strong> average sleep is ${s}h. Aim for 7–8h.`,
+          mealTypes: ["Breakfast","Lunch","Snack / Pre-workout","Dinner"],
+          goalOpts: ["Recomp — Fat loss + muscle (-200 kcal)","Cut — Faster fat loss (-450 kcal)","Lean Bulk (+250 kcal)","Maintain (0 kcal)"],
+          splitOpts: ["PPL — 6 days (Full)","Upper / Lower — 4 days","Glutes & Sculpt — 4 days"],
+          dietOpts: ["Full menu (whole eggs, dairy, chicken...)","Light menu (auto until Feb 28)"],
+          bodyLbls: ["Morning Weight (kg)","Waist (cm)","Chest (cm - opt.)","Arm (cm - opt.)"],
+          macLbls: ["kcal / day","Protein (g)","Carbs (g)","Fat (g)"],
+          chkLbls: ["Avg Sleep (h)","Energy (1-10)","Soreness (1-10)"],
+          ormPh: ["Weight (kg)","Reps"]
+        }
+      };
+
+      const FOOD_TRANS = {
+        "4 بياض بيض مسلوق": { fr: "4 blancs d'œufs durs", en: "4 boiled egg whites" },
+        "6 بياض بيض أومليط بزيت زيتون": { fr: "Omelette 6 blancs d'œufs", en: "6 egg whites omelette" },
+        "شوفان 60g بالماء + قرفة": { fr: "Flocons d'avoine 60g (eau)", en: "Oats 60g with water" },
+        "3 بيضات كاملة مسلوقة": { fr: "3 œufs entiers durs", en: "3 whole boiled eggs" },
+        "شوفان 60g بالحليب": { fr: "Avoine 60g au lait", en: "Oats 60g with milk" },
+        "صدر دجاج 150g مشوي": { fr: "Poulet grillé 150g", en: "Grilled chicken breast 150g" },
+        "ديك رومي (بيبي) 150g مشوي": { fr: "Dinde grillée 150g", en: "Grilled turkey 150g" },
+        "علبة طون بالماء": { fr: "Boîte de thon au naturel", en: "Canned tuna in water" },
+        "سردين مشوي 150g": { fr: "Sardines grillées 150g", en: "Grilled sardines 150g" },
+        "لحم أحمر هبرة 150g": { fr: "Bœuf maigre 150g", en: "Lean beef 150g" },
+        "ياغورت يوناني / دانون": { fr: "Yaourt grec", en: "Greek yogurt" },
+        "سكوب واي بروتين": { fr: "1 scoop Whey protéine", en: "1 scoop Whey protein" },
+        "بروتين نباتي (Pea/Rice)": { fr: "Protéine végétale (Pois/Riz)", en: "Plant protein (Pea/Rice)" },
+        "أرز مطبوخ 200g": { fr: "Riz cuit 200g", en: "Cooked rice 200g" },
+        "بطاطس حلوة 200g": { fr: "Patate douce 200g", en: "Sweet potato 200g" },
+        "خبز كامل (2 شرائح)": { fr: "Pain complet (2 tranches)", en: "Whole wheat bread (2 slices)" },
+        "عدس / حمص مطبوخ 150g": { fr: "Lentilles / Pois chiches 150g", en: "Lentils / Chickpeas 150g" },
+        "موزة متوسطة": { fr: "1 banane moyenne", en: "1 medium banana" },
+        "لوز أو كركاع 25g": { fr: "Amandes ou noix 25g", en: "Almonds or walnuts 25g" },
+        "نصف أفوكادو": { fr: "1/2 avocat", en: "Half avocado" },
+        "ملعقة زيت زيتون": { fr: "1 c.à.s huile d'olive", en: "1 tbsp olive oil" },
+        "3 تمرات": { fr: "3 dattes", en: "3 dates" }
+      };
+
+      const MEAL_TITLE_TRANS = {
+        "الفطور": { fr: "Petit-déj", en: "Breakfast" },
+        "الغداء": { fr: "Déjeuner", en: "Lunch" },
+        "سناك": { fr: "Collation", en: "Snack" },
+        "العشاء": { fr: "Dîner", en: "Dinner" },
+        "🌙 الفطور (الأذان)": { fr: "🌙 Ftour (Adhan)", en: "🌙 Iftar (Break fast)" },
+        "🌙 الوجبة الأساسية": { fr: "🌙 Repas principal", en: "🌙 Main Meal" },
+        "🏋️ التمرين": { fr: "🏋️ Entraînement", en: "🏋️ Workout" },
+        "🌙 السحور": { fr: "🌙 Suhoor", en: "🌙 Suhoor" }
+      };
+
+      const MEAL_WORDS_FR = [
+        ["بياض بيض", "blancs d'œufs"], ["بيضات كاملة", "œufs entiers"], ["بيضات مسلوقة", "œufs durs"],
+        ["شوفان", "avoine"], ["بالماء والقرفة", "à l'eau & cannelle"], ["بالماء", "à l'eau"], ["بالحليب", "au lait"],
+        ["صدر دجاج مشوي", "poulet grillé"], ["صدر دجاج", "poulet"], ["ديك رومي (بيبي) مشوي", "dinde grillée"],
+        ["ديك رومي مشوية", "dinde grillée"], ["ديك رومي مشوي", "dinde grillée"], ["ديك رومي", "dinde"],
+        ["لحم أحمر هبرة", "bœuf maigre"], ["لحم هبرة", "bœuf maigre"], ["سردين مشوي", "sardines grillées"],
+        ["سردين بالفرن", "sardines au four"], ["سردين في الفرن", "sardines au four"], ["سردين", "sardines"],
+        ["علبة طون بالماء", "thon au naturel"], ["طون بالماء", "thon au naturel"], ["طون", "thon"],
+        ["بطاطس حلوة", "patate douce"], ["بطاطس مسلوقة", "pommes de terre"], ["أرز بسمتي", "riz basmati"],
+        ["أرز", "riz"], ["عدس/حمص", "lentilles/pois chiches"], ["عدس", "lentilles"], ["سلطة مغربية", "salade marocaine"],
+        ["سلاطة خضراء بزيت زيتون", "salade verte & huile d'olive"], ["سلطة خضراء", "salade verte"], ["سلطة كبيرة", "grande salade"],
+        ["سلطة", "salade"], ["خضر مشوية", "légumes grillés"], ["خضر سوتيه", "légumes sautés"], ["خضر", "légumes"],
+        ["خبز كامل", "pain complet"], ["نصف أفوكادو", "1/2 avocat"],         ["بالليمون والكمون", "au citron & cumin"], ["خص وطماطم وخيار", "laitue, tomate & concombre"],
+        ["ملعقة زيت زيتون", "1 c.à.s huile d'olive"], ["بزيت زيتون", "à l'huile d'olive"],
+        ["مقطعة", "coupée"], ["علبة", "boîte de"], ["بالكامون", "au cumin"], ["قرفة وتفاحة", "cannelle & pomme"],
+        ["حصة متوازنة", "portion équilibrée"], ["كسكس بالقمح الكامل والخضر", "couscous complet & légumes"],
+        ["طاجين دجاج بالخضر", "tajine poulet légumes"], ["دجاج", "poulet"], ["مكسرات", "noix"],
+        ["موزة", "banane"], ["تفاحة", "pomme"],
+        ["برتقالة", "orange"], ["حفنة لوز", "amandes"], ["حفنة كركاع/لوز", "noix/amandes"], ["حفنة مكسرات", "noix"],
+        ["لوز", "amandes"], ["تمرات", "dattes"], ["بروتين نباتي", "protéine végétale"], ["سكوب واي بروتين", "1 scoop whey"],
+        ["ياغورت يوناني", "yaourt grec"], ["جبن قريش خفيف", "fromage blanc"], ["طاجين دجاج", "tajine poulet"],
+        ["كسكس بالقمح الكامل", "couscous complet"], ["سمك أبيض", "poisson blanc"], ["شوربة", "soupe"], ["شربة خفيفة", "soupe légère"],
+        ["حريرة خفيفة", "harira légère"], ["كوبين ماء", "2 verres d'eau"], ["لتر ماء", "1L d'eau"], ["ماء", "eau"],
+        ["شاي بدون سكر", "thé sans sucre"], ["قهوة بدون سكر", "café sans sucre"], ["أتاي بلا سكر", "thé sans sucre"],
+        ["شرائح", "tranches"], ["أومليط", "omelette"], ["مشوي", "grillé"], ["مسلوق", "bouilli"],
+        ["بعد الفطور بساعتين", "2h après le ftour"], ["قبل التمرين", "pré-workout"], ["خفيفة", "légère"],
+        ["أو", "ou"], ["مع", "avec"], ["في", "au"]
+      ];
+
+      const MEAL_WORDS_EN = [
+        ["بياض بيض", "egg whites"], ["بيضات كاملة", "whole eggs"], ["بيضات مسلوقة", "boiled eggs"],
+        ["شوفان", "oats"], ["بالماء والقرفة", "with water & cinnamon"], ["بالماء", "with water"], ["بالحليب", "with milk"],
+        ["صدر دجاج مشوي", "grilled chicken"], ["صدر دجاج", "chicken breast"], ["ديك رومي (بيبي) مشوي", "grilled turkey"],
+        ["ديك رومي مشوية", "grilled turkey"], ["ديك رومي مشوي", "grilled turkey"], ["ديك رومي", "turkey"],
+        ["لحم أحمر هبرة", "lean beef"], ["لحم هبرة", "lean beef"], ["سردين مشوي", "grilled sardines"],
+        ["سردين بالفرن", "baked sardines"], ["سردين في الفرن", "baked sardines"], ["سردين", "sardines"],
+        ["علبة طون بالماء", "tuna in water"], ["طون بالماء", "tuna in water"], ["طون", "tuna"],
+        ["بطاطس حلوة", "sweet potato"], ["بطاطس مسلوقة", "boiled potato"], ["أرز بسمتي", "basmati rice"],
+        ["أرز", "rice"], ["عدس/حمص", "lentils/chickpeas"], ["عدس", "lentils"], ["سلطة مغربية", "Moroccan salad"],
+        ["سلاطة خضراء بزيت زيتون", "green salad & olive oil"], ["سلطة خضراء", "green salad"], ["سلطة كبيرة", "big salad"],
+        ["سلطة", "salad"], ["خضر مشوية", "grilled veggies"], ["خضر سوتيه", "sauteed veggies"], ["خضر", "veggies"],
+        ["خبز كامل", "whole wheat bread"], ["نصف أفوكادو", "half avocado"],         ["بالليمون والكمون", "with lemon & cumin"], ["خص وطماطم وخيار", "lettuce, tomato & cucumber"],
+        ["ملعقة زيت زيتون", "1 tbsp olive oil"], ["بزيت زيتون", "with olive oil"],
+        ["مقطعة", "sliced"], ["علبة", "can of"], ["بالكامون", "with cumin"], ["قرفة وتفاحة", "cinnamon & apple"],
+        ["حصة متوازنة", "balanced portion"], ["كسكس بالقمح الكامل والخضر", "whole wheat couscous & veggies"],
+        ["طاجين دجاج بالخضر", "chicken veggie tagine"], ["دجاج", "chicken"], ["مكسرات", "nuts"],
+        ["موزة", "banana"], ["تفاحة", "apple"],
+        ["برتقالة", "orange"], ["حفنة لوز", "almonds"], ["حفنة كركاع/لوز", "walnuts/almonds"], ["حفنة مكسرات", "nuts"],
+        ["لوز", "almonds"], ["تمرات", "dates"], ["بروتين نباتي", "plant protein"], ["سكوب واي بروتين", "1 scoop whey"],
+        ["ياغورت يوناني", "Greek yogurt"], ["جبن قريش خفيف", "cottage cheese"], ["طاجين دجاج", "chicken tagine"],
+        ["كسكس بالقمح الكامل", "whole wheat couscous"], ["سمك أبيض", "white fish"], ["شوربة", "soup"], ["شربة خفيفة", "light soup"],
+        ["حريرة خفيفة", "light harira"], ["كوبين ماء", "2 cups water"], ["لتر ماء", "1L water"], ["ماء", "water"],
+        ["شاي بدون سكر", "unsweetened tea"], ["قهوة بدون سكر", "black coffee"], ["أتاي بلا سكر", "unsweetened tea"],
+        ["شرائح", "slices"], ["أومليط", "omelette"], ["مشوي", "grilled"], ["مسلوق", "boiled"],
+        ["بعد الفطور بساعتين", "2h after Iftar"], ["قبل التمرين", "pre-workout"], ["خفيفة", "light"],
+        ["أو", "or"], ["مع", "with"], ["في", "in"]
+      ];
+
+      function trFoodName(name) {
+        const l = curLang();
+        if (l === "ar") return name;
+        return (FOOD_TRANS[name] && FOOD_TRANS[name][l]) || name;
+      }
+
+      function trMealTitle(t) {
+        const l = curLang();
+        if (l === "ar") return t;
+        return (MEAL_TITLE_TRANS[t] && MEAL_TITLE_TRANS[t][l]) || t;
+      }
+
+      function trMealDesc(s) {
+        const l = curLang();
+        if (l === "ar") return s;
+        let out = s;
+        const pairs = l === "fr" ? MEAL_WORDS_FR : MEAL_WORDS_EN;
+        pairs.forEach(([ar, tr]) => { out = out.split(ar).join(tr); });
+        return out;
+      }
+
+      const EX_CUE_TRANS = {
+        bb_bench: { fr: "Omoplates serrées, descends la barre lentement jusqu'à la poitrine et pousse fort.", en: "Retract shoulder blades, lower bar slowly to mid-chest, press strong." },
+        inc_db: { fr: "Banc incliné à 30° max, contrôle la descente puis pousse droit.", en: "Set bench to 30° max, control the stretch and press smoothly." },
+        ohp: { fr: "Abdos et fessiers gainés, pousse verticalement au-dessus de la tête.", en: "Brace core and glutes, press straight overhead without arching." },
+        lat_raise: { fr: "Lève les coudes sur les côtés sans élan, descente lente (2s).", en: "Raise elbows to the sides with zero swing, slow 2s lowering." },
+        tri_push: { fr: "Coudes collés au corps, extension complète en bas avec 1s pause.", en: "Keep elbows tucked, fully extend at the bottom with a 1s squeeze." },
+        lat_pull: { fr: "Tire les coudes vers le bas jusqu'au haut de la poitrine.", en: "Pull elbows down toward upper chest without leaning too far back." },
+        bb_row: { fr: "Tire vers le bas de la poitrine et serre les omoplates 1s.", en: "Pull toward lower chest/belly and squeeze shoulder blades for 1s." },
+        face_pull: { fr: "Tire la corde vers le front avec rotation externe des mains.", en: "Pull rope to forehead with external rotation." },
+        bb_curl: { fr: "Coudes fixes légèrement devant, zéro triche avec le dos.", en: "Keep elbows steady in front, zero back swing." },
+        hammer: { fr: "Prise neutre, contrôle la montée et la descente.", en: "Neutral grip, controlled tempo up and down." },
+        squat: { fr: "Pieds ancrés, genoux alignés aux orteils, poitrine haute.", en: "Full foot pressure, knees track toes, keep chest tall." },
+        rdl: { fr: "Pousse les hanches vers l'arrière, dos parfaitement droit.", en: "Push hips straight back with a flat neutral spine." },
+        leg_press: { fr: "Ne verrouille pas les genoux à 100%, contrôle l'amplitude.", en: "Do not lock out knees completely, control depth." },
+        calf: { fr: "1s pause en haut, 1s d'étirement complet en bas.", en: "1s hold at the top and full stretch at the bottom." },
+        crunch: { fr: "Enroule la colonne en contractant les abdos à l'expiration.", en: "Curl the spine down using your abs while exhaling." },
+        inc_bb: { fr: "Descente contrôlée (2-3s), touche le haut de la poitrine.", en: "Controlled 2-3s descent to upper chest, no bounce." },
+        fly: { fr: "Légère flexion des coudes, serre fort au centre.", en: "Soft bend in elbows, squeeze chest at the center." },
+        db_ohp: { fr: "Descends aux oreilles et pousse sans claquer les haltères.", en: "Lower dumbbells to ear level, press smoothly overhead." },
+        cab_lat: { fr: "Tension continue du câble du début à la fin.", en: "Constant cable tension throughout the full range." },
+        oh_tri: { fr: "Coudes stables, étirement complet derrière la tête.", en: "Stable elbows, full stretch behind the head." },
+        pullup: { fr: "Extension complète en bas, menton au-dessus de la barre.", en: "Full hang at bottom, chin clearly over the bar." },
+        db_row: { fr: "Tire l'haltère en arc vers la hanche pour cibler le grand dorsal.", en: "Arc the dumbbell toward your hip to maximize lats." },
+        close_pull: { fr: "Poitrine haute, tire la prise serrée vers le bas des pecs.", en: "Keep chest up, pull close-grip handle to lower chest." },
+        rev_fly: { fr: "Bras presque tendus, isole l'arrière d'épaule sans trapèzes.", en: "Soft arms, isolate rear delts without shrugging." },
+        inc_curl: { fr: "Étirement complet du biceps vers l'arrière.", en: "Full bicep stretch behind the torso on every rep." },
+        leg_ext: { fr: "1s contraction en haut, descente lente.", en: "1s squeeze at the top, slow controlled lowering." },
+        leg_curl: { fr: "Garde les hanches plaquées au siège, serre jusqu'au bout.", en: "Keep hips glued to the seat, full curl contraction." },
+        lunge: { fr: "Équilibre stable et descente contrôlée.", en: "Balanced stance with controlled lowering." },
+        calf_s: { fr: "Amplitude complète et 1s pause en haut.", en: "Full stretch bottom and 1s hold at the top." },
+        incline_walk: { fr: "Ne tiens pas les poignées pour maximiser la dépense.", en: "Do not hold the rails to maximize calorie burn." }
+      };
+
+      const DAY_BANNER_TRANS = {
+        pushA: { fr: "Objectif : force sur les pecs. Si tu valides le haut des reps, ajoute +2.5kg.", en: "Goal: chest & pressing strength. Hit top reps on all sets? Add +2.5kg." },
+        pullA: { fr: "Tire avec les coudes, poitrine haute. Un dos large sculpte le V.", en: "Pull through your elbows, chest up. Build width and posture." },
+        legsA: { fr: "Grosse séance jambes pour booster la recomp. Contrôle chaque descente.", en: "Big lower-body day to drive recomp. Control every descent." },
+        pushB: { fr: "Focus haut de pecs et épaules latérales pour un look athlétique.", en: "Focus on upper chest and side delts for a full 3D look." },
+        pullB: { fr: "Focus épaisseur du dos et contrôle du tempo.", en: "Focus on back thickness and strict slow negatives." },
+        legsB: { fr: "Isolation jambes + cardio incliné en fin de séance.", en: "Leg isolation plus incline walk finisher for fat loss." },
+        rest: { fr: "Récupération active : marche, protéines, eau et 7–8h de sommeil.", en: "Active recovery: steps, protein, water, and 7–8h sleep." }
+      };
+
+      const WARMUP_TRANS = {
+        pushA: {
+          fr: ["Rotation épaules & bras avant/arrière — 2 min", "Band Pull-Aparts ou tirage léger — 2×15", "2 séries d'échauffement Bench Press (50% puis 70%)"],
+          en: ["Arm & shoulder circles forward/back — 2 min", "Band pull-aparts or light cable pull — 2×15", "2 warm-up sets of Bench Press (50% then 70%)"]
+        },
+        pullA: {
+          fr: ["Suspension barre fixe ou étirement dos — 45s", "Scapular Pulls — 2×10 pour activer les dorsaux", "1 série légère Lat Pulldown — 1×15"],
+          en: ["Dead hang or lat stretch — 45s", "Scapular pulls — 2×10 to activate lats", "1 light warm-up set Lat Pulldown — 1×15"]
+        },
+        legsA: {
+          fr: ["Marche rapide ou vélo — 5 min", "Squats au poids du corps — 2×12", "Leg swings avant/côté — 10 par jambe"],
+          en: ["Brisk walk or bike — 5 min", "Bodyweight squats — 2×12", "Leg swings front/side — 10 each leg"]
+        },
+        pushB: {
+          fr: ["Rotation épaules & poignets — 2 min", "Pompes légères — 2×10", "1 série légère Incline Press — 1×12"],
+          en: ["Shoulder & wrist rotations — 2 min", "Light push-ups — 2×10", "1 light warm-up set Incline Press — 1×12"]
+        },
+        pullB: {
+          fr: ["Dead hang / étirement dorsaux — 30-45s", "Face Pulls légers — 2×12", "1 série légère Row — 1×12"],
+          en: ["Dead hang / lat stretch — 30-45s", "Light face pulls — 2×12", "1 light warm-up set Row — 1×12"]
+        },
+        legsB: {
+          fr: ["Marche rapide — 5 min", "Hip circles & fentes légères — 2×8 par jambe", "1 série légère Leg Extension — 1×15"],
+          en: ["Brisk walk — 5 min", "Hip circles & light lunges — 2×8 each leg", "1 light warm-up set Leg Extension — 1×15"]
+        }
+      };
+
+      const MUSCLE_TRANS = {
+        "صدر وسط": { fr: "Pectoraux", en: "Mid Chest" },
+        "صدر علوي": { fr: "Haut des pecs", en: "Upper Chest" },
+        "صدر": { fr: "Pectoraux", en: "Chest" },
+        "تحديد الصدر": { fr: "Isolation pecs", en: "Chest Isolation" },
+        "كتف أمامي": { fr: "Épaule avant", en: "Front Delt" },
+        "كتف جانبي": { fr: "Épaule latérale", en: "Side Delt" },
+        "كتف أمامي وجانبي": { fr: "Épaules", en: "Front & Side Delts" },
+        "كتف خلفي": { fr: "Épaule arrière", en: "Rear Delt" },
+        "كتف خلفي + صحة الكتف": { fr: "Épaule arrière", en: "Rear Delt & Mobility" },
+        "أكتاف": { fr: "Épaules", en: "Shoulders" },
+        "ترايسبس": { fr: "Triceps", en: "Triceps" },
+        "تراي (الرأس الطويل)": { fr: "Triceps (long chef)", en: "Triceps (Long Head)" },
+        "ظهر عريض (Lats)": { fr: "Dorsaux (Lats)", en: "Lats" },
+        "ظهر عريض": { fr: "Dorsaux", en: "Lats" },
+        "ظهر": { fr: "Dos", en: "Back" },
+        "وسط الظهر": { fr: "Milieu du dos", en: "Mid Back" },
+        "سمك الظهر": { fr: "Épaisseur dos", en: "Back Thickness" },
+        "أسفل اللاتس": { fr: "Bas dorsaux", en: "Lower Lats" },
+        "بايسبس": { fr: "Biceps", en: "Biceps" },
+        "باي + ساعد": { fr: "Biceps & avant-bras", en: "Biceps & Forearms" },
+        "ذراع": { fr: "Bras", en: "Arms" },
+        "أرجل كاملة": { fr: "Jambes complètes", en: "Full Legs" },
+        "أرجل وأرداف": { fr: "Jambes & fessiers", en: "Legs & Glutes" },
+        "أرجل": { fr: "Jambes", en: "Legs" },
+        "خلفية الفخذ + أرداف": { fr: "Ischios & fessiers", en: "Hamstrings & Glutes" },
+        "خلفية الفخذ": { fr: "Ischio-jambiers", en: "Hamstrings" },
+        "كوادز": { fr: "Quadriceps", en: "Quads" },
+        "فخذ أمامي": { fr: "Quadriceps", en: "Quads" },
+        "سمانة": { fr: "Mollets", en: "Calves" },
+        "سمانة (Soleus)": { fr: "Mollets (soléaire)", en: "Calves (Soleus)" },
+        "بطن": { fr: "Abdos", en: "Abs" },
+        "بطن وخصر": { fr: "Abdos & taille", en: "Core & Waist" },
+        "بطن علوي ووسط": { fr: "Abdos", en: "Upper & Mid Abs" },
+        "أرداف رئيسية": { fr: "Fessiers", en: "Glutes" },
+        "أرداف + خلفية الفخذ": { fr: "Fessiers & ischios", en: "Glutes & Hamstrings" },
+        "أرداف + فخذ": { fr: "Fessiers & cuisses", en: "Glutes & Quads" },
+        "جانب الأرداف": { fr: "Moyen fessier", en: "Side Glutes" },
+        "أرداف وأرجل": { fr: "Fessiers & jambes", en: "Glutes & Legs" },
+        "كارديو Recomp": { fr: "Cardio Recomp", en: "Recomp Cardio" },
+        "كارديو نحت": { fr: "Cardio", en: "Cardio" },
+        "كارديو": { fr: "Cardio", en: "Cardio" },
+        "حرق دهون": { fr: "Cardio brûle-graisse", en: "Fat Burn Cardio" }
+      };
+
+      function trExName(name) {
+        const l = curLang();
+        if (l === "ar") return name;
+        // Strip Arabic parentheticals cleanly in EN/FR
+        return name.replace(/\s*\([^)]*[؀-ۿ][^)]*\)/g, "").trim();
+      }
+
+      function trMuscle(m) {
+        const l = curLang();
+        if (l === "ar") return m;
+        return (MUSCLE_TRANS[m] && MUSCLE_TRANS[m][l]) || m;
+      }
+
+      function trWarmupList(day) {
+        const l = curLang();
+        if (l === "ar") return day.warmup;
+        return (WARMUP_TRANS[day.id] && WARMUP_TRANS[day.id][l]) || day.warmup.map((w, i) => `Warm-up set ${i + 1}`);
+      }
+
+      function trCue(ex) {
+        const l = curLang();
+        if (l === "ar") return ex.cue;
+        return (EX_CUE_TRANS[ex.id] && EX_CUE_TRANS[ex.id][l]) || ex.cue;
+      }
+
+      function trDayBanner(day) {
+        const l = curLang();
+        if (state.ramadanMode) return `<strong>${LD().ramadanLbl} (${day.sub}):</strong> ${LD().ramadanDesc}`;
+        if (l === "ar") return `<strong>${LD().coachLbl} (${day.sub}):</strong> ${day.coachMsg}`;
+        const msg = (DAY_BANNER_TRANS[day.id] && DAY_BANNER_TRANS[day.id][l]) || day.coachMsg;
+        return `<strong>${LD().coachLbl} (${day.label}):</strong> ${msg}`;
+      }
+
+      function LD() { return LANG_DATA[curLang()] || LANG_DATA.ar; }
+
       function curLang() {
         const l = state.profile && state.profile.lang;
         return I18N[l] ? l : "ar";
@@ -2947,21 +3696,176 @@
         };
         setCardTitle("#warmupCard .card-title span:first-child", t.warmupTitle);
         setCardTitle("#sessionNoteCard .card-title span", t.noteTitle);
-        setCardTitle("#view-food .card:nth-of-type(2) .card-title span", t.quickFoodTitle);
-        setCardTitle("#view-food .card:nth-of-type(3) .card-title span", t.customMealTitle);
-        setCardTitle("#view-food .card:nth-of-type(4) .card-title span", t.todayMealsTitle);
-        setCardTitle("#view-food .card:nth-of-type(5) .card-title span", t.waterTitle);
-        setCardTitle("#view-food .card:nth-of-type(6) .card-title span", t.samplePlanTitle);
-        setCardTitle("#view-body .card:nth-of-type(1) .card-title span", t.bodyLogTitle);
-        setCardTitle("#view-body .card:nth-of-type(2) .card-title span", t.macroTitle);
-        setCardTitle("#view-year .card:nth-of-type(3) .card-title span", t.prTitle);
-        setCardTitle("#view-year .card:nth-of-type(4) .card-title span", t.ormTitle);
-        setCardTitle("#view-year .card:nth-of-type(5) .card-title span", t.histTitle);
-        setCardTitle("#view-coach .card:nth-of-type(1) .card-title span", t.profCardTitle);
-        setCardTitle("#view-coach .card:nth-of-type(2) .card-title span", t.coachTitle);
-        setCardTitle("#view-coach .card:nth-of-type(3) .card-title span", t.checkinTitle);
-        setCardTitle("#view-coach .card:nth-of-type(4) .card-title span:first-child", t.dbTitle);
-        setCardTitle("#view-coach .card:nth-of-type(5) .card-title span", t.installTitle);
+        setTxt("titleQuickFood", t.quickFoodTitle);
+        setTxt("titleCustomMeal", t.customMealTitle);
+        setTxt("titleTodayMeals", t.todayMealsTitle);
+        setTxt("titleWater", t.waterTitle);
+        setTxt("titleSamplePlan", t.samplePlanTitle);
+        setTxt("titleBodyLog", t.bodyLogTitle);
+        setTxt("titleMacroCalc", t.macroTitle);
+        setTxt("titlePrBoard", t.prTitle);
+        setTxt("titleOrm", t.ormTitle);
+        setTxt("titleRecentHist", t.histTitle);
+        setTxt("titleProfCard", t.profCardTitle);
+        setTxt("titleCoachDiag", t.coachTitle);
+        setTxt("titleCheckin", t.checkinTitle);
+        setTxt("titleDbCard", t.dbTitle);
+        setTxt("titleInstall", t.installTitle);
+
+        const ld = LANG_DATA[l];
+        const mSel = document.getElementById("monthSelect");
+        if (mSel) {
+          const prev = mSel.value || "0";
+          mSel.innerHTML = "";
+          ld.months.forEach((m, idx) => {
+            const opt = document.createElement("option");
+            opt.value = idx;
+            opt.textContent = m;
+            mSel.appendChild(opt);
+          });
+          mSel.value = prev;
+        }
+        const mt = document.getElementById("mealType");
+        if (mt) Array.from(mt.options).forEach((o, i) => { if (ld.mealTypes[i]) o.textContent = ld.mealTypes[i]; });
+        const pg = document.getElementById("profGoal");
+        if (pg) Array.from(pg.options).forEach((o, i) => { if (ld.goalOpts[i]) o.textContent = ld.goalOpts[i]; });
+        const ps = document.getElementById("profSplit");
+        if (ps) Array.from(ps.options).forEach((o, i) => { if (ld.splitOpts[i]) o.textContent = ld.splitOpts[i]; });
+        const pd = document.getElementById("profDiet");
+        if (pd) Array.from(pd.options).forEach((o, i) => { if (ld.dietOpts[i]) o.textContent = ld.dietOpts[i]; });
+        const pgn = document.getElementById("profGender");
+        if (pgn) {
+          if (pgn.options[0]) pgn.options[0].textContent = ld.genders.male;
+          if (pgn.options[1]) pgn.options[1].textContent = ld.genders.female;
+        }
+        const setLbl = (forId, txt) => { const el = document.querySelector(`label[for="${forId}"]`); if (el) el.textContent = txt; };
+        setLbl("bwInput", ld.bodyLbls[0]); setLbl("waistInput", ld.bodyLbls[1]);
+        setLbl("chestInput", ld.bodyLbls[2]); setLbl("armInput", ld.bodyLbls[3]);
+        setLbl("chkSleep", ld.chkLbls[0]); setLbl("chkEnergy", ld.chkLbls[1]); setLbl("chkSore", ld.chkLbls[2]);
+        setLbl("ormKg", ld.ormPh[0]); setLbl("ormReps", ld.ormPh[1]);
+        document.querySelectorAll("#view-year .kpi-grid .kpi-lbl").forEach((el, i) => { if (ld.kpiLbls[i]) el.textContent = ld.kpiLbls[i]; });
+        document.querySelectorAll("#view-body .kpi-grid .kpi-lbl").forEach((el, i) => { if (ld.macLbls[i]) el.textContent = ld.macLbls[i]; });
+        const cmH3 = document.querySelector("#confirmModal h3"); if (cmH3) cmH3.textContent = ld.delTitle;
+        const cmP = document.querySelector("#confirmModal p"); if (cmP) cmP.textContent = ld.delDesc;
+        const cmCancel = document.getElementById("cancelModalBtn"); if (cmCancel) cmCancel.textContent = t.lblCancel;
+        const cmYes = document.getElementById("confirmResetBtn"); if (cmYes) cmYes.textContent = ld.delYes;
+        const restH3 = document.querySelector("#restCard h3"); if (restH3) restH3.textContent = ld.restTitle;
+        const restP = document.querySelector("#restCard p"); if (restP) restP.textContent = ld.restDesc;
+        const unit = l === "ar" ? "ث" : "s";
+        setTxt("t60", "60" + unit);
+        setTxt("t90", "90" + unit);
+        setTxt("t120", "120" + unit);
+        setTxt("warmupSubLbl", l === "fr" ? "Avant la 1re série lourde" : l === "en" ? "Before first heavy set" : "قبل أول وزن ثقيل");
+        const setPh = (id, v) => { const el = document.getElementById(id); if (el) el.placeholder = v; };
+        const phMap = {
+          ar: {
+            sessionSteps: "مثلاً 9000", sessionNote: "مثلاً: طاقة مزيانة، زدت 2.5kg فالصدر",
+            mealName: "مثلاً: طاجين دجاج بالخضر", bwInput: "مثلاً 78.5", waistInput: "مثلاً 86",
+            chestInput: "مثلاً 98", armInput: "مثلاً 35", ormKg: "مثلاً 60", ormReps: "مثلاً 8",
+            chkNotes: "مثلاً: نقص البروتين فالعشاء، أو تعب فالأرجل", profName: "مثلاً: خالد / ضحى"
+          },
+          fr: {
+            sessionSteps: "ex. 9000", sessionNote: "ex. Bonne énergie, +2.5kg au développé",
+            mealName: "ex. Tajine poulet légumes", bwInput: "ex. 78.5", waistInput: "ex. 86",
+            chestInput: "ex. 98", armInput: "ex. 35", ormKg: "ex. 60", ormReps: "ex. 8",
+            chkNotes: "ex. Manque de protéines le soir", profName: "ex. Khalid / Doha"
+          },
+          en: {
+            sessionSteps: "e.g. 9000", sessionNote: "e.g. Great energy, +2.5kg on bench",
+            mealName: "e.g. Grilled chicken & rice", bwInput: "e.g. 78.5", waistInput: "e.g. 86",
+            chestInput: "e.g. 98", armInput: "e.g. 35", ormKg: "e.g. 60", ormReps: "e.g. 8",
+            chkNotes: "e.g. Low protein at dinner, legs tired", profName: "e.g. Khalid / Doha"
+          }
+        };
+        Object.entries(phMap[l]).forEach(([id, v]) => setPh(id, v));
+
+        const lblMap = {
+          ar: {
+            sessionRpe: "صعوبة الحصة (1–10 RPE)", sessionSteps: "خطوات اليوم (اختياري)",
+            sessionNote: "كيفاش حسيتي؟ (ألم، طاقة، رقم قياسي...)",
+            mealName: "اسم الوجبة", mealCal: "سعرات", mealPro: "بروتين g", mealCarb: "كارب g", mealFat: "دهون g", mealType: "الوقت",
+            macWeight: "الوزن (kg)", macHeight: "الطول (cm)", macAge: "العمر", macAct: "مستوى النشاط", macGoal: "الهدف",
+            chkNotes: "شنو اللي صعّب عليك هاد السيمانة؟",
+            plTarget: "الوزن المطلوب (kg)", plBar: "وزن البار (kg)",
+            profW: "الوزن (kg)", profH: "الطول (cm)", profA: "العمر",
+            profGender: "الجنس", profSplit: "البرنامج الرياضي", profGoal: "الهدف الرئيسي", profDiet: "تفضيل قائمة الأكل السريع"
+          },
+          fr: {
+            sessionRpe: "Difficulté (1–10 RPE)", sessionSteps: "Pas du jour (optionnel)",
+            sessionNote: "Ressenti (douleur, énergie, record...)",
+            mealName: "Nom du repas", mealCal: "Calories", mealPro: "Protéines g", mealCarb: "Glucides g", mealFat: "Lipides g", mealType: "Moment",
+            macWeight: "Poids (kg)", macHeight: "Taille (cm)", macAge: "Âge", macAct: "Niveau d'activité", macGoal: "Objectif",
+            chkNotes: "Qu'est-ce qui a été difficile cette semaine ?",
+            plTarget: "Poids cible (kg)", plBar: "Poids de la barre (kg)",
+            profW: "Poids (kg)", profH: "Taille (cm)", profA: "Âge",
+            profGender: "Genre", profSplit: "Programme", profGoal: "Objectif principal", profDiet: "Préférence menu rapide"
+          },
+          en: {
+            sessionRpe: "Session RPE (1–10)", sessionSteps: "Today's Steps (optional)",
+            sessionNote: "How did it feel? (energy, pain, PR...)",
+            mealName: "Meal Name", mealCal: "Calories", mealPro: "Protein g", mealCarb: "Carbs g", mealFat: "Fat g", mealType: "Meal Time",
+            macWeight: "Weight (kg)", macHeight: "Height (cm)", macAge: "Age", macAct: "Activity Level", macGoal: "Goal",
+            chkNotes: "What was challenging this week?",
+            plTarget: "Target Weight (kg)", plBar: "Bar Weight (kg)",
+            profW: "Weight (kg)", profH: "Height (cm)", profA: "Age",
+            profGender: "Gender", profSplit: "Training Split", profGoal: "Main Goal", profDiet: "Quick Food List Preference"
+          }
+        };
+        Object.entries(lblMap[l]).forEach(([fid, txt]) => {
+          const el = document.querySelector(`label[for="${fid}"]`);
+          if (el) el.textContent = txt;
+        });
+
+        setTxt("resetWaterBtn", l === "fr" ? "Réinit." : l === "en" ? "Reset" : "تصفير");
+        const barSel = document.getElementById("plBar");
+        if (barSel && barSel.options.length >= 3) {
+          barSel.options[0].textContent = l === "fr" ? "20 kg (Olympique)" : l === "en" ? "20 kg (Olympic)" : "20 kg (أولمبي)";
+          barSel.options[1].textContent = l === "fr" ? "15 kg (Femme/Moyen)" : l === "en" ? "15 kg (Women/Mid)" : "15 kg (نسائي/متوسط)";
+          barSel.options[2].textContent = l === "fr" ? "10 kg (Léger/EZ)" : l === "en" ? "10 kg (Light/EZ)" : "10 kg (خفيف/EZ)";
+        }
+        const plDesc = document.querySelector("#plateModal p");
+        if (plDesc) plDesc.textContent = l === "fr" ? "Vois exactement quels disques mettre de chaque côté." : l === "en" ? "See exact plates to load on each side of the bar." : "عرف شحال تحط فكل جهة ديال البار بسهولة.";
+
+        const macActSel = document.getElementById("macAct");
+        if (macActSel && macActSel.options.length >= 3) {
+          macActSel.options[0].textContent = l === "fr" ? "Léger (3 jours)" : l === "en" ? "Light (3 days)" : "خفيف (3 أيام)";
+          macActSel.options[1].textContent = l === "fr" ? "Modéré (4–5 jours)" : l === "en" ? "Moderate (4–5 days)" : "متوسط (4-5 أيام)";
+          macActSel.options[2].textContent = l === "fr" ? "Élevé (6 jours PPL)" : l === "en" ? "High (6 days PPL)" : "عالي (6 أيام PPL)";
+        }
+        const macGoalSel = document.getElementById("macGoal");
+        if (macGoalSel && macGoalSel.options.length >= 3) {
+          macGoalSel.options[0].textContent = ld.goalOpts[0];
+          macGoalSel.options[1].textContent = ld.goalOpts[1];
+          macGoalSel.options[2].textContent = ld.goalOpts[2];
+        }
+
+        setTxt("titleGoalProg", l === "fr" ? "Progression 2027" : l === "en" ? "2027 Consistency Progress" : "تقدم التزام 2027");
+        setTxt("titleYearCal", l === "fr" ? "Calendrier — 2027" : l === "en" ? "Calendar — 2027" : "سجل الشهور — 2027");
+        setTxt("hintYearCal", ld.calHint);
+
+        const dbP = document.getElementById("titleDbCard")?.closest(".card")?.querySelector(".muted-note");
+        if (dbP) dbP.textContent = l === "fr"
+          ? "Toutes tes données (séances, repas, poids, check-ins) sont sauvegardées localement sur ton téléphone. Exporte le JSON chaque semaine pour l'envoyer à ton coach !"
+          : l === "en"
+          ? "Every workout, meal, weigh-in, and check-in is saved locally on your phone with an auto-backup. Export the JSON anytime to share with your coach for review!"
+          : "كل تمرين، وجبة، وزن، وCheck-in كيتخزن تلقائياً في هاتفك مع نسخة أمان داخلية. كل سيمانة أو شهر، حمل ملف قاعدة البيانات (JSON) وصيفطو ليا هنا باش نراجع تطورك ونصلحو البرنامج!";
+
+        const instCard = document.getElementById("titleInstall")?.closest(".card")?.querySelectorAll(".muted-note") || [];
+        if (instCard.length >= 2) {
+          instCard[0].innerHTML = l === "fr"
+            ? '<strong style="color:var(--cyan);">Android (Chrome):</strong> Menu <strong>⋮</strong> → <strong>Ajouter à l\x27écran d\x27accueil</strong>.'
+            : l === "en"
+            ? '<strong style="color:var(--cyan);">Android (Chrome):</strong> Menu <strong>⋮</strong> → <strong>Add to Home screen</strong>.'
+            : '<strong style="color:var(--cyan);">Android (Chrome):</strong> القائمة <strong>⋮</strong> ← <strong>Add to Home screen</strong>.';
+          instCard[1].innerHTML = l === "fr"
+            ? '<strong style="color:var(--cyan);">iPhone (Safari):</strong> Partager <strong>↑</strong> → <strong>Sur l\x27écran d\x27accueil</strong>.'
+            : l === "en"
+            ? '<strong style="color:var(--cyan);">iPhone (Safari):</strong> Share <strong>↑</strong> → <strong>Add to Home Screen</strong>.'
+            : '<strong style="color:var(--cyan);">iPhone (Safari):</strong> زر المشاركة <strong>↑</strong> ← <strong>Add to Home Screen</strong>.';
+        }
+
+        setTxt("fLblCal", l === "fr" ? "Calories" : l === "en" ? "Calories" : "السعرات");
+        setTxt("fLblPro", l === "fr" ? "Protéines (Priorité #1)" : l === "en" ? "Protein (#1 Priority)" : "البروتين (الأولوية #1 فـ Recomp)");
 
         const profLangEl = document.getElementById("profLang");
         if (profLangEl) profLangEl.value = l;
@@ -2971,7 +3875,8 @@
         btn.addEventListener("click", () => {
           applyLanguage(btn.dataset.lang);
           saveState();
-          renderExercises();
+          initQuickFoods();
+          renderAll();
           toast(btn.dataset.lang === "fr" ? "Langue : Français" : btn.dataset.lang === "en" ? "Language: English" : "اللغة: العربية");
         });
       });
