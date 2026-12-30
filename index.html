@@ -761,6 +761,35 @@
       padding: 6px 12px;
     }
 
+  
+    .lang-bar {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .lang-pill {
+      background: var(--input);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lang-pill.active {
+      background: var(--cyan);
+      color: #070B14;
+      border-color: var(--cyan);
+    }
+    html[dir="ltr"] .ex-tip-toggle { text-align: left; }
+    html[dir="ltr"] .ex-tip-box { border-right: none; border-left: 3px solid var(--emerald); }
+    html[dir="ltr"] .insight-item { border-right: none; border-left: 3px solid var(--cyan); }
+    html[dir="ltr"] .insight-item.good { border-left-color: var(--emerald); }
+    html[dir="ltr"] .insight-item.warn { border-left-color: var(--amber); }
+    html[dir="ltr"] .onboard-box { text-align: left; }
+
   </style>
 </head>
 <body>
@@ -771,7 +800,14 @@
       <div class="brand">
         <h1 id="headerTitle">◈ IRON 2027 PRO</h1>
         <span id="headerSub">برنامجك الذكي • بدون إنترنت</span>
-        <div class="xp-badge" id="headerXp">Lv.1 • مبتدئ طموح</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;">
+          <div class="xp-badge" id="headerXp" style="margin-top:0;">Lv.1 • مبتدئ طموح</div>
+          <div class="lang-bar" id="langBar">
+            <button class="lang-pill active" data-lang="ar">AR</button>
+            <button class="lang-pill" data-lang="fr">FR</button>
+            <button class="lang-pill" data-lang="en">EN</button>
+          </div>
+        </div>
       </div>
       <div class="streak-pill" id="headerStreak">🔥 0 حصة</div>
     </header>
@@ -1097,7 +1133,13 @@
       <h2>◈ مرحباً بك في IRON 2027 PRO</h2>
       <p class="onboard-sub">خصص برنامجك فـ 15 ثانية! كل بياناتك كتتحفظ فهاتفك فقط وبدون إنترنت.</p>
       <div class="field" style="margin-bottom:8px;">
-        <label for="profName">اسمك أو لقبك</label>
+        <label for="profLang" id="lblProfLang">اللغة / Langue / Language</label>
+        <select id="profLang" style="width:100%;background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px;font-size:0.85rem;margin-bottom:8px;">
+          <option value="ar">العربية (Arabic)</option>
+          <option value="fr">Français (French)</option>
+          <option value="en">English</option>
+        </select>
+        <label for="profName" id="lblProfName">اسمك أو لقبك</label>
         <input type="text" id="profName" placeholder="مثلاً: خالد / ضحى" />
       </div>
       <div class="form-grid">
@@ -1611,7 +1653,8 @@
             gender: "male",
             splitId: "ppl",
             dietMode: "light_clean",
-            onboarded: false
+            onboarded: false,
+            lang: "ar"
           },
           lastWeights: {},
           personalRecords: {},   // { exId: { name, kg, reps, date } }
@@ -1911,7 +1954,7 @@
           const demo = buildDemoSvg(ex.id);
           const tipBtn = document.createElement("button");
           tipBtn.className = "ex-tip-toggle";
-          tipBtn.textContent = "🎬 شرح الحركة (رسم متحرك + فيديو قصير) ▾";
+          tipBtn.textContent = I18N[curLang()].tipBtn;
           const tipBox = document.createElement("div");
           tipBox.className = "ex-tip-box";
           tipBox.innerHTML = `
@@ -1922,7 +1965,7 @@
             <div><strong>التنفيذ الصحيح:</strong> ${ex.cue}</div>
             <div style="margin-top:4px;color:var(--cyan);"><strong>البديل:</strong> ${ex.alt}</div>
             <div class="demo-actions">
-              <a class="yt-short-btn" href="${demo.ytUrl}" target="_blank" rel="noopener noreferrer">▶ شوف فيديو قصير (YouTube Shorts)</a>
+              <a class="yt-short-btn" href="${demo.ytUrl}" target="_blank" rel="noopener noreferrer">${I18N[curLang()].ytBtn}</a>
             </div>
           `;
           tipBtn.addEventListener("click", () => tipBox.classList.toggle("open"));
@@ -2577,6 +2620,7 @@
       // ---- PROFILE / ONBOARDING MODAL ----
       const profileModal = document.getElementById("profileModal");
       function openProfileModal() {
+        document.getElementById("profLang").value = curLang();
         document.getElementById("profName").value = state.profile?.name || "";
         document.getElementById("profGender").value = state.profile?.gender || "male";
         document.getElementById("profSplit").value = state.profile?.splitId || "ppl";
@@ -2597,7 +2641,8 @@
           gender: document.getElementById("profGender").value,
           splitId,
           dietMode: document.getElementById("profDiet").value,
-          onboarded: true
+          onboarded: true,
+          lang: document.getElementById("profLang").value || "ar"
         };
         state.macros.goalDelta = parseFloat(document.getElementById("profGoal").value) || 0;
         state.macros.w = parseFloat(document.getElementById("profW").value) || 78;
@@ -2666,10 +2711,285 @@
         setTimeout(() => { openProfileModal(); }, 250);
       }
 
+      // ---- MULTI-LANGUAGE (AR / FR / EN) ----
+      const I18N = {
+        ar: {
+          dir: "rtl",
+          nav: ["اليوم", "الأكل", "الجسم", "2027", "المدرب"],
+          modeNormal: "💪 البرنامج العادي (PPL)",
+          modeRamadan: "🌙 برنامج رمضان الخاص",
+          foodModeNormal: "☀️ وجبات الأيام العادية",
+          foodModeRamadan: "🌙 وجبات رمضان (فطور/سحور)",
+          openPlate: "🧮 حاسبة أقراص البار",
+          openProfile: "⚙️ تخصيص هدفي",
+          timerTitle: "مؤقت الراحة",
+          timerStart: "ابدأ",
+          timerStop: "إيقاف",
+          finishBtn: "✓ إنهاء وحفظ الحصة في قاعدة البيانات",
+          addMealBtn: "+ تسجيل الوجبة",
+          logBodyBtn: "حفظ قياس اليوم",
+          calcMacrosBtn: "احسب وحدّث أهداف الأكل",
+          saveCheckinBtn: "حفظ Check-in الأسبوعي",
+          exportBtn: "⬇ تحميل قاعدة البيانات للمدرب (JSON)",
+          copyReportBtn: "📋 نسخ ملخص جاهز للصق هنا فالدردشة",
+          importBtn: "⬆ استرجاع / استيراد قاعدة بيانات",
+          restoreAutoBtn: "↺ استرجاع آخر نسخة أمان تلقائية",
+          resetAllBtn: "مسح كل البيانات",
+          editProfileBtn: "تعديل البروفايل والهدف",
+          shareCardBtn: "📤 مشاركة الإنجاز",
+          calcOrmBtn: "احسب 1RM التقديري",
+          tipBtn: "🎬 شرح الحركة (رسم متحرك + فيديو قصير) ▾",
+          ytBtn: "${I18N[curLang()].ytBtn}",
+          lblSaveProf: "حفظ والانطلاق 🚀",
+          lblCancel: "إلغاء",
+          lblLang: "اللغة / Langue / Language",
+          lblName: "اسمك أو لقبك",
+          onboardTitle: "◈ مرحباً بك في IRON 2027 PRO",
+          onboardSub: "خصص برنامجك فـ 15 ثانية! كل بياناتك كتتحفظ فهاتفك فقط وبدون إنترنت.",
+          plateTitle: "🧮 حاسبة أقراص البار",
+          plateBtn: "احسب الأقراص لكل جهة",
+          closeBtn: "إغلاق",
+          warmupTitle: "🔥 التسخين الإلزامي (5–8 دقائق)",
+          noteTitle: "📝 ملاحظة الحصة (كتعاون المدرب فالتحليل)",
+          quickFoodTitle: "⚡ إضافة سريعة (أكل مغربي يومي)",
+          customMealTitle: "➕ إضافة وجبة مخصصة",
+          todayMealsTitle: "📋 الوجبات المسجلة اليوم",
+          waterTitle: "💧 عداد الماء اليومي",
+          samplePlanTitle: "🥗 نموذج يوم كامل مقترح (Recomp)",
+          bodyLogTitle: "⚖️ تسجيل الوزن والقياسات",
+          macroTitle: "🧮 حاسبة السعرات والماكروز",
+          prTitle: "🏆 أرقامك القياسية (Personal Records)",
+          ormTitle: "📐 حاسبة أقصى وزن لتكرار واحد (1RM)",
+          histTitle: "آخر التمارين المسجلة",
+          coachTitle: "🤖 تشخيص المدرب الذكي (محلي)",
+          checkinTitle: "📊 مراجعة الأسبوع (Check-in)",
+          dbTitle: "🗄️ قاعدة البيانات الآمنة (باش تشاركها معايا)",
+          profCardTitle: "👤 البروفايل، الجنس، والبرنامج",
+          installTitle: "📱 طريقة التثبيت فالهاتف"
+        },
+        fr: {
+          dir: "ltr",
+          nav: ["Jour", "Repas", "Corps", "2027", "Coach"],
+          modeNormal: "💪 Programme Normal",
+          modeRamadan: "🌙 Mode Ramadan",
+          foodModeNormal: "☀️ Repas Normaux",
+          foodModeRamadan: "🌙 Repas Ramadan (Ftour/Suhoor)",
+          openPlate: "🧮 Calc. Disques",
+          openProfile: "⚙️ Mon Objectif",
+          timerTitle: "Repos",
+          timerStart: "Démarrer",
+          timerStop: "Pause",
+          finishBtn: "✓ Terminer & Enregistrer la séance",
+          addMealBtn: "+ Ajouter le repas",
+          logBodyBtn: "Enregistrer la mesure",
+          calcMacrosBtn: "Calculer mes macros",
+          saveCheckinBtn: "Enregistrer le Check-in",
+          exportBtn: "⬇ Exporter la base (JSON)",
+          copyReportBtn: "📋 Copier le résumé pour le Coach",
+          importBtn: "⬆ Importer une sauvegarde",
+          restoreAutoBtn: "↺ Restaurer la sauvegarde auto",
+          resetAllBtn: "Tout effacer",
+          editProfileBtn: "Modifier le profil",
+          shareCardBtn: "📤 Partager mes progrès",
+          calcOrmBtn: "Calculer 1RM estimé",
+          tipBtn: "🎬 Tutoriel (Animation + Short) ▾",
+          ytBtn: "▶ Voir une vidéo courte (YouTube Shorts)",
+          lblSaveProf: "Enregistrer & Démarrer 🚀",
+          lblCancel: "Annuler",
+          lblLang: "Langue / Language / اللغة",
+          lblName: "Votre prénom / pseudo",
+          onboardTitle: "◈ Bienvenue sur IRON 2027 PRO",
+          onboardSub: "Personnalisez votre programme en 15s ! Données 100% privées sur votre téléphone.",
+          plateTitle: "🧮 Calculateur de disques",
+          plateBtn: "Calculer par côté",
+          closeBtn: "Fermer",
+          warmupTitle: "🔥 Échauffement (5–8 min)",
+          noteTitle: "📝 Note de séance",
+          quickFoodTitle: "⚡ Ajout rapide (Aliments du quotidien)",
+          customMealTitle: "➕ Ajouter un repas personnalisé",
+          todayMealsTitle: "📋 Repas enregistrés aujourd'hui",
+          waterTitle: "💧 Hydratation quotidienne",
+          samplePlanTitle: "🥗 Plan repas suggéré (7 jours)",
+          bodyLogTitle: "⚖️ Poids & Mensurations",
+          macroTitle: "🧮 Calculateur Calories & Macros",
+          prTitle: "🏆 Records Personnels (PR)",
+          ormTitle: "📐 Calculateur 1RM",
+          histTitle: "Séances récentes",
+          coachTitle: "🤖 Diagnostic Coach IA (local)",
+          checkinTitle: "📊 Check-in Hebdomadaire",
+          dbTitle: "🗄️ Base de données sécurisée (JSON)",
+          profCardTitle: "👤 Profil, Genre & Programme",
+          installTitle: "📱 Installer sur téléphone"
+        },
+        en: {
+          dir: "ltr",
+          nav: ["Today", "Food", "Body", "2027", "Coach"],
+          modeNormal: "💪 Standard Plan",
+          modeRamadan: "🌙 Ramadan Mode",
+          foodModeNormal: "☀️ Standard Meals",
+          foodModeRamadan: "🌙 Ramadan Meals (Iftar/Suhoor)",
+          openPlate: "🧮 Plate Calc",
+          openProfile: "⚙️ My Goal",
+          timerTitle: "Rest Timer",
+          timerStart: "Start",
+          timerStop: "Pause",
+          finishBtn: "✓ Finish & Save Workout",
+          addMealBtn: "+ Log Meal",
+          logBodyBtn: "Save Measurement",
+          calcMacrosBtn: "Calculate Macros",
+          saveCheckinBtn: "Save Weekly Check-in",
+          exportBtn: "⬇ Export Coach Database (JSON)",
+          copyReportBtn: "📋 Copy Summary for Coach",
+          importBtn: "⬆ Import Backup",
+          restoreAutoBtn: "↺ Restore Auto-Backup",
+          resetAllBtn: "Reset All Data",
+          editProfileBtn: "Edit Profile & Goal",
+          shareCardBtn: "📤 Share Progress",
+          calcOrmBtn: "Estimate 1RM",
+          tipBtn: "🎬 Form Guide (Animation + Short) ▾",
+          ytBtn: "▶ Watch Short Video (YouTube Shorts)",
+          lblSaveProf: "Save & Start 🚀",
+          lblCancel: "Cancel",
+          lblLang: "Language / Langue / اللغة",
+          lblName: "Your name or nickname",
+          onboardTitle: "◈ Welcome to IRON 2027 PRO",
+          onboardSub: "Set up your plan in 15s! All data stays 100% private on your phone.",
+          plateTitle: "🧮 Barbell Plate Calculator",
+          plateBtn: "Calculate Plates Per Side",
+          closeBtn: "Close",
+          warmupTitle: "🔥 Warm-up (5–8 min)",
+          noteTitle: "📝 Session Note",
+          quickFoodTitle: "⚡ Quick Add (Everyday Foods)",
+          customMealTitle: "➕ Add Custom Meal",
+          todayMealsTitle: "📋 Meals Logged Today",
+          waterTitle: "💧 Daily Water Intake",
+          samplePlanTitle: "🥗 Suggested Meal Plan (7 Days)",
+          bodyLogTitle: "⚖️ Weight & Measurements",
+          macroTitle: "🧮 Calories & Macros Calculator",
+          prTitle: "🏆 Personal Records (PRs)",
+          ormTitle: "📐 1RM Estimator",
+          histTitle: "Recent Workouts",
+          coachTitle: "🤖 Smart Coach Check (Local)",
+          checkinTitle: "📊 Weekly Check-in",
+          dbTitle: "🗄️ Safe Database (Export for Coach)",
+          profCardTitle: "👤 Profile, Gender & Split",
+          installTitle: "📱 Install on Phone"
+        }
+      };
+
+      function curLang() {
+        const l = state.profile && state.profile.lang;
+        return I18N[l] ? l : "ar";
+      }
+
+      function applyLanguage(lang) {
+        const l = I18N[lang] ? lang : "ar";
+        const t = I18N[l];
+        if (!state.profile) state.profile = {};
+        state.profile.lang = l;
+        document.documentElement.lang = l;
+        document.documentElement.dir = t.dir;
+
+        document.querySelectorAll("#langBar .lang-pill").forEach(b => {
+          b.classList.toggle("active", b.dataset.lang === l);
+        });
+
+        const navBtns = document.querySelectorAll(".bottom-nav .nav-btn");
+        navBtns.forEach((b, i) => {
+          const icon = b.querySelector(".nav-icon");
+          if (icon && t.nav[i]) {
+            b.innerHTML = "";
+            b.appendChild(icon);
+            b.append(document.createTextNode(t.nav[i]));
+          }
+        });
+
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+        setTxt("modeNormalBtn", t.modeNormal);
+        setTxt("modeRamadanBtn", t.modeRamadan);
+        setTxt("foodModeNormalBtn", t.foodModeNormal);
+        setTxt("foodModeRamadanBtn", t.foodModeRamadan);
+        setTxt("openPlateBtn", t.openPlate);
+        setTxt("openProfileBtn", t.openProfile);
+        setTxt("tToggle", timerInt ? t.timerStop : t.timerStart);
+        setTxt("finishWorkoutBtn", t.finishBtn);
+        setTxt("addMealBtn", t.addMealBtn);
+        setTxt("logBodyBtn", t.logBodyBtn);
+        setTxt("calcMacrosBtn", t.calcMacrosBtn);
+        setTxt("saveCheckinBtn", t.saveCheckinBtn);
+        setTxt("exportBtn", t.exportBtn);
+        setTxt("copyReportBtn", t.copyReportBtn);
+        setTxt("importBtn", t.importBtn);
+        setTxt("restoreAutoBackupBtn", t.restoreAutoBtn);
+        setTxt("resetAllBtn", t.resetAllBtn);
+        setTxt("editProfileCoachBtn", t.editProfileBtn);
+        setTxt("shareCardBtn", t.shareCardBtn);
+        setTxt("calcOrmBtn", t.calcOrmBtn);
+        setTxt("saveProfileBtn", t.lblSaveProf);
+        setTxt("closeProfileBtn", t.lblCancel);
+        setTxt("lblProfLang", t.lblLang);
+        setTxt("lblProfName", t.lblName);
+        setTxt("calcPlateBtn", t.plateBtn);
+        setTxt("closePlateBtn", t.closeBtn);
+
+        const obH2 = document.querySelector("#profileModal h2");
+        if (obH2) obH2.textContent = t.onboardTitle;
+        const obSub = document.querySelector("#profileModal .onboard-sub");
+        if (obSub) obSub.textContent = t.onboardSub;
+        const plH3 = document.querySelector("#plateModal h3");
+        if (plH3) plH3.textContent = t.plateTitle;
+        const timerLbl = document.querySelector(".timer-bar > div > div");
+        if (timerLbl) timerLbl.textContent = t.timerTitle;
+
+        const setCardTitle = (selector, val) => {
+          const el = document.querySelector(selector);
+          if (el) el.textContent = val;
+        };
+        setCardTitle("#warmupCard .card-title span:first-child", t.warmupTitle);
+        setCardTitle("#sessionNoteCard .card-title span", t.noteTitle);
+        setCardTitle("#view-food .card:nth-of-type(2) .card-title span", t.quickFoodTitle);
+        setCardTitle("#view-food .card:nth-of-type(3) .card-title span", t.customMealTitle);
+        setCardTitle("#view-food .card:nth-of-type(4) .card-title span", t.todayMealsTitle);
+        setCardTitle("#view-food .card:nth-of-type(5) .card-title span", t.waterTitle);
+        setCardTitle("#view-food .card:nth-of-type(6) .card-title span", t.samplePlanTitle);
+        setCardTitle("#view-body .card:nth-of-type(1) .card-title span", t.bodyLogTitle);
+        setCardTitle("#view-body .card:nth-of-type(2) .card-title span", t.macroTitle);
+        setCardTitle("#view-year .card:nth-of-type(3) .card-title span", t.prTitle);
+        setCardTitle("#view-year .card:nth-of-type(4) .card-title span", t.ormTitle);
+        setCardTitle("#view-year .card:nth-of-type(5) .card-title span", t.histTitle);
+        setCardTitle("#view-coach .card:nth-of-type(1) .card-title span", t.profCardTitle);
+        setCardTitle("#view-coach .card:nth-of-type(2) .card-title span", t.coachTitle);
+        setCardTitle("#view-coach .card:nth-of-type(3) .card-title span", t.checkinTitle);
+        setCardTitle("#view-coach .card:nth-of-type(4) .card-title span:first-child", t.dbTitle);
+        setCardTitle("#view-coach .card:nth-of-type(5) .card-title span", t.installTitle);
+
+        const profLangEl = document.getElementById("profLang");
+        if (profLangEl) profLangEl.value = l;
+      }
+
+      document.querySelectorAll("#langBar .lang-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.dataset.lang);
+          saveState();
+          renderExercises();
+          toast(btn.dataset.lang === "fr" ? "Langue : Français" : btn.dataset.lang === "en" ? "Language: English" : "اللغة: العربية");
+        });
+      });
+
+      const profLangSel = document.getElementById("profLang");
+      if (profLangSel) {
+        profLangSel.addEventListener("change", () => {
+          applyLanguage(profLangSel.value);
+          saveState();
+        });
+      }
+
+
       // ---- INIT ----
       state.macroTargets = computeMacroTargets(state.macros);
       initQuickFoods();
       updateTimerUI();
+      applyLanguage(curLang());
       renderAll();
     })();
   </script>
